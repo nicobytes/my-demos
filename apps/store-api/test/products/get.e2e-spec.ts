@@ -47,4 +47,19 @@ describe('[GET] /products/', () => {
         expect(body.length).toBe(200);
       });
   });
+
+  test('should return 10 products using the pagination', () => {
+    return request(app.getHttpServer())
+      .get(`${endpoint}?offset=0&limit=10`)
+      .expect(200)
+      .then(({ body }) => {
+        expect(body.length).toBe(10);
+      });
+  });
+
+  test('should return 400 when price_min is negative number', () => {
+    return request(app.getHttpServer())
+      .get(`${endpoint}?price_min=-10`)
+      .expect(400);
+  });
 });
