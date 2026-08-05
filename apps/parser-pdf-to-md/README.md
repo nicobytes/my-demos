@@ -1,59 +1,99 @@
-# PreviewApp
+# Parse dual
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.3.
+Local demo to compare PDF → Markdown parsers side by side:
 
-## Development server
+| Panel | Engine |
+| --- | --- |
+| **PDF Inspector** | [`@firecrawl/pdf-inspector`](https://www.npmjs.com/package/@firecrawl/pdf-inspector) (Node) |
+| **Cloudflare MD** | [Cloudflare Workers AI `tomarkdown`](https://developers.cloudflare.com/workers-ai/) (REST) |
 
-To start a local development server, run:
+Built with Angular 22, Express SSR, Tailwind, and local persistence (recent docs + original PDF).
 
-```bash
-ng serve
-```
+## Features
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Drag & drop a PDF (sidebar or home) to run both parsers in parallel
+- Side-by-side **Preview** / **Raw** markdown views
+- Proportional **synced scroll** across panels
+- Recent documents with UUID routes (`/compare/:id`)
+- **View original** PDF (persisted in IndexedDB across reloads)
+- Cloudflare metadata stripped server-side so you only see page content
 
-## Code scaffolding
+## Requirements
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Node.js 20+
+- npm
+- Cloudflare Account ID + API token with Workers AI access (for the right panel)
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Setup
 
 ```bash
-ng build
+npm install
+cp .env.example .env
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Edit `.env`:
 
-## Running unit tests
+```env
+CF_ACCOUNT_ID=your_cloudflare_account_id
+CF_API_TOKEN=your_cloudflare_api_token
+```
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+`.env` is gitignored. Never commit real keys.
+
+## Run
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+Open [http://localhost:4200](http://localhost:4200).
 
-For end-to-end (e2e) testing, run:
+## Scripts
 
-```bash
-ng e2e
+| Command | Description |
+| --- | --- |
+| `npm start` | Dev server (Angular + Express APIs) |
+| `npm run build` | Production build |
+| `npm run serve:ssr:preview-app` | Serve the built SSR bundle |
+| `npm test` | Unit tests |
+
+## Architecture
+
+```
+Browser  →  POST /api/pdf-inspector   →  Firecrawl processPdf (server)
+         →  POST /api/tomarkdown      →  Cloudflare AI tomarkdown (server)
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+API keys stay on the server (`src/server.ts` + controllers). The client never sees `CF_*` secrets.
 
-## Additional Resources
+### Key paths
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```
+src/
+  app/features/compare/     # UI: dropzone, panels, sidebar, compare page
+  app/services/             # HTTP clients, recent docs, PDF IndexedDB cache
+  server/
+    controllers/            # pdf-inspector + tomarkdown handlers
+    upload.ts               # multer PDF upload helper
+    strip-cloudflare-metadata.ts
+  server.ts                 # Express bootstrap + route wiring
+```
+
+### Routes
+
+| Path | View |
+| --- | --- |
+| `/` | Home / new compare |
+| `/compare/:id` | Saved compare result |
+
+Recent entries live in `localStorage` (`parse-dual.recent-v1`). Original PDF blobs are stored in IndexedDB (`parse-dual-pdfs`) keyed by document UUID.
+
+## Limits
+
+- PDF only
+- Max file size: **50MB**
+- pdf-inspector extracts native text only (no OCR for scanned/image PDFs)
+
+## License
+
+Private demo.
