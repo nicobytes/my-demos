@@ -21,13 +21,13 @@ Built with Angular 22, Express SSR, Tailwind, and local persistence (recent docs
 ## Requirements
 
 - Node.js 20+
-- npm
+- pnpm 12+
 - Cloudflare Account ID + API token with Workers AI access (for the right panel)
 
 ## Setup
 
 ```bash
-npm install
+pnpm install
 cp .env.example .env
 ```
 
@@ -43,19 +43,19 @@ CF_API_TOKEN=your_cloudflare_api_token
 ## Run
 
 ```bash
-npm start
+just serve
 ```
 
-Open [http://localhost:4200](http://localhost:4200).
+Or `pnpm start`. Open [http://localhost:4200](http://localhost:4200).
 
 ## Scripts
 
 | Command | Description |
 | --- | --- |
-| `npm start` | Dev server (Angular + Express APIs) |
-| `npm run build` | Production build |
-| `npm run serve:ssr:preview-app` | Serve the built SSR bundle |
-| `npm test` | Unit tests |
+| `just serve` / `pnpm start` | Dev server (Angular + Express APIs) |
+| `pnpm run build` | Production build |
+| `pnpm run serve:ssr:preview-app` | Serve the built SSR bundle |
+| `pnpm test` | Unit tests |
 
 ## Architecture
 
