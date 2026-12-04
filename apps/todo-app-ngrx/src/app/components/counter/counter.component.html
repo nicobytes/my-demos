@@ -1,0 +1,11 @@
+@let pendingTodos = store.pendingTodos();
+
+<span class="todo-count">
+  <strong>{{ pendingTodos.length }} </strong>
+  @if (pendingTodos.length === 1) {
+    <span>item </span>
+  } @else {
+    items
+  }
+  left
+</span>
