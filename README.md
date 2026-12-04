@@ -1,144 +1,94 @@
 # my-demos
 
-Antes `ecommerce-full-stack`. La tienda sigue siendo el núcleo: **Angular 22**, **Nx 23**, **Tailwind CSS 4** y **Cloudflare**, con tienda pública SSR y panel de administración. El `api` de la tienda es Express.
+Monorepo de demos. Antes se llamaba `ecommerce-full-stack`. La tienda sigue en el centro, y alrededor están los demos de Angular y Nest que antes vivían en repos sueltos.
 
-Las dependencias viven en el `package.json` de la raíz. Hay un solo `package-lock.json`. Nx construye cada demo.
-
-| Demo | Cómo correrlo |
-|------|----------------|
-| `ag-ui-demo` | `nx serve ag-ui-demo` |
-| `ng-chrome-ai` | `nx serve ng-chrome-ai` |
-| `parser-pdf-to-md` | `nx serve parser-pdf-to-md` |
-| `todo-app-ngrx` | `nx serve todo-app-ngrx` |
-| `nestjs-adk` | `nx serve nestjs-adk` |
-
-`apps/nestjs-adk/package.json` solo declara `"type": "module"`. Nest emite ESM y Node lo necesita junto al código. No lista dependencias. Los specs de `todo-app-ngrx` siguen escritos para Jasmine y no tienen target de test en Nx.
-
-`fastapi-adk` no está aquí. Quedó en [google-adk-examples](https://github.com/nicobytes/google-adk-examples) como `agents/fastapi-adk`.
-
-## Arquitectura del monorepo
-
-```mermaid
-graph TD
-    Admin["admin (SPA)"] --> DataAccess[data-access]
-    Website["website (SSR)"] --> DataAccess
-    DataAccess --> Types[types]
-    Admin --> Types
-    Website --> Types
-```
-
-| Proyecto | Tipo | Descripción |
-|----------|------|-------------|
-| `admin` | App | Panel de administración — SPA con Angular Material |
-| `website` | App | Tienda pública — SSR con hidratación incremental y zoneless |
-| `data-access` | Lib | Servicios HTTP compartidos (`ProductService`, `CategoryService`) |
-| `types` | Lib | Interfaces TypeScript del dominio (`Product`, `Category`, `User`) |
-
-## Stack tecnológico
-
-- **Framework**: Angular 21 (signals, zoneless, incremental hydration)
-- **Monorepo**: Nx 22
-- **Build**: Vite 8, `@angular/build`
-- **Testing**: Vitest 4 con `@analogjs/vitest-angular`
-- **Estilos**: Tailwind CSS 4, Angular Material (solo admin)
-- **SSR**: `@angular/ssr` con `AngularAppEngine` (plataforma neutral)
-- **Lenguaje**: TypeScript 5.9
-- **Linting**: ESLint 9, Prettier
-- **Deploy**: Cloudflare Pages / Workers
-
-## Prerequisitos
-
-- Node.js >= 20
-- pnpm
-
-## Inicio rápido
+Nx 23 arma el workspace. Angular 22, Tailwind 4 y un solo `package.json` en la raíz. Un solo `package-lock.json`.
 
 ```bash
-# Instalar dependencias
-pnpm install
-
-# Servir la tienda pública (con SSR)
-pnpm nx serve website
-
-# Servir el panel de administración
-pnpm nx serve admin
+npm install
 ```
 
-## Comandos de desarrollo
+## Apps
 
-### Por proyecto
+<table>
+  <tr>
+    <td width="340" valign="top">
+      <img src="docs/thumbs/website.jpg" width="320" alt="About de NgStore, la tienda pública">
+      <br>
+      <strong>website</strong>
+      <br>
+      Tienda pública NgStore. SSR, zoneless, Tailwind y daisyUI.
+      <br>
+      <code>npx nx serve website</code>
+    </td>
+    <td width="340" valign="top">
+      <img src="docs/thumbs/admin.jpg" width="320" alt="Login del panel de administración">
+      <br>
+      <strong>admin</strong>
+      <br>
+      Panel de la tienda. SPA con Angular Material.
+      <br>
+      <code>npx nx serve admin</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="340" valign="top">
+      <img src="docs/thumbs/parser-pdf-to-md.jpg" width="320" alt="Pantalla para soltar un PDF y comparar parsers">
+      <br>
+      <strong>parser-pdf-to-md</strong>
+      <br>
+      Suelta un PDF y compara dos parsers de Markdown, uno al lado del otro.
+      <br>
+      <code>npx nx serve parser-pdf-to-md</code>
+    </td>
+    <td width="340" valign="top">
+      <img src="docs/thumbs/todo-app-ngrx.jpg" width="320" alt="Lista My Day con tres tareas">
+      <br>
+      <strong>todo-app-ngrx</strong>
+      <br>
+      Lista de tareas al estilo TodoMVC, con NgRx Signal Store.
+      <br>
+      <code>npx nx serve todo-app-ngrx</code>
+    </td>
+  </tr>
+  <tr>
+    <td width="340" valign="top">
+      <img src="docs/thumbs/ag-ui-demo.jpg" width="320" alt="Chat de AgUiDemo abierto al lado del título">
+      <br>
+      <strong>ag-ui-demo</strong>
+      <br>
+      Chat con Hashbrown. El cajón de la derecha es la conversación.
+      <br>
+      <code>npx nx serve ag-ui-demo</code>
+    </td>
+    <td width="340" valign="top">
+      <img src="docs/thumbs/ng-chrome-ai.jpg" width="320" alt="Artículo sobre Tarija renderizado en el demo de Chrome AI">
+      <br>
+      <strong>ng-chrome-ai</strong>
+      <br>
+      Artículo en Markdown y un chat que usa el modelo de Chrome (<code>window.ai</code>).
+      <br>
+      <code>npx nx serve ng-chrome-ai</code>
+    </td>
+  </tr>
+</table>
 
-```bash
-# Website (tienda pública)
-pnpm nx serve website        # Dev server con SSR
-pnpm nx build website        # Build de producción
-pnpm nx test website         # Tests unitarios
-pnpm nx lint website         # Linting
+## Sin pantalla
 
-# Admin (panel de administración)
-pnpm nx serve admin          # Dev server
-pnpm nx build admin          # Build de producción
-pnpm nx test admin           # Tests unitarios
-pnpm nx lint admin           # Linting
+| Proyecto | Qué es | Cómo correrlo |
+|----------|--------|----------------|
+| `api` | API Express de la tienda y del chat. Escucha en el puerto 3333. | `npx nx serve api` |
+| `nestjs-adk` | Agentes con Google ADK, cola BullMQ y un adaptador de WhatsApp. Hace falta Redis. | `npx nx serve nestjs-adk` |
 
-# Libs
-pnpm nx test data-access     # Tests de data-access
-pnpm nx lint data-access     # Linting de data-access
-pnpm nx build types          # Build de types
-```
+`fastapi-adk` no está en este repo. Quedó en [google-adk-examples](https://github.com/nicobytes/google-adk-examples), en `agents/fastapi-adk`.
 
-### Globales
+## Librerías de la tienda
 
-```bash
-pnpm nx run-many -t build              # Build de todos los proyectos
-pnpm nx run-many -t test               # Tests de todos los proyectos
-pnpm nx run-many -t lint               # Lint de todos los proyectos
-pnpm nx affected -t build              # Build solo de proyectos afectados
-pnpm nx graph                          # Visualizar grafo de dependencias
-```
+`website` y `admin` comparten dos libs:
 
-## Estructura del workspace
+| Lib | Qué guarda |
+|-----|------------|
+| `data-access` | `ProductService` y `CategoryService` |
+| `types` | `Product`, `Category`, `User` |
 
-```
-ecommerce-full-stack/
-├── apps/
-│   ├── admin/                  # SPA — Angular Material + Tailwind
-│   │   └── src/app/
-│   │       ├── guards/         # Auth guard
-│   │       ├── interceptors/   # Token interceptor (JWT)
-│   │       ├── modules/        # Lazy-loaded: auth, admin, dashboard,
-│   │       │                   #   categories, products, users
-│   │       └── services/       # Auth, token, UI, user services
-│   └── website/                # SSR — Zoneless + Hydration
-│       └── src/app/
-│           └── domains/
-│               ├── info/       # About, locations, 404
-│               ├── products/   # Lista, detalle de productos
-│               └── shared/     # Layout, header, search, cart,
-│                               #   pipes, directives
-├── libs/
-│   ├── data-access/            # Servicios HTTP: ProductService,
-│   │                           #   CategoryService, API_URL token
-│   └── types/                  # Interfaces: Product, Category,
-│                               #   User, LoginRta
-├── nx.json                     # Configuración de Nx
-├── package.json                # Dependencias del workspace
-└── tsconfig.base.json          # Path aliases (@store/*)
-```
-
-## Path aliases
-
-| Alias | Ruta |
-|-------|------|
-| `@store/data-access` | `libs/data-access/src/index.ts` |
-| `@store/types` | `libs/types/src/index.ts` |
-| `@store/admin/*` | `apps/admin/src/*` |
-| `@store/website/*` | `apps/website/src/*` |
-
-## Despliegue (Cloudflare)
-
-```bash
-npx wrangler d1 create nicobytes_store
-npx wrangler pages project create nicobytes-store-admin
-npx wrangler pages project create nicobytes-store-website-spa
-```
+Los alias están en `tsconfig.base.json`: `@store/data-access`, `@store/types`, `@store/admin/*`, `@store/website/*`.
