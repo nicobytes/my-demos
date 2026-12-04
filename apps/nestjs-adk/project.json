@@ -1,0 +1,32 @@
+{
+  "name": "nestjs-adk",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/nestjs-adk/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "nx:run-commands",
+      "outputs": ["{workspaceRoot}/apps/nestjs-adk/dist"],
+      "options": {
+        "command": "nest build",
+        "cwd": "apps/nestjs-adk"
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "nest start --watch",
+        "cwd": "apps/nestjs-adk"
+      }
+    },
+    "test": {
+      "executor": "nx:run-commands",
+      "options": {
+        "command": "vitest run",
+        "cwd": "apps/nestjs-adk"
+      }
+    }
+  }
+}

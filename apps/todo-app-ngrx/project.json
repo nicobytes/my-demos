@@ -1,0 +1,76 @@
+{
+  "name": "todo-app-ngrx",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/todo-app-ngrx/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/todo-app-ngrx",
+        "index": "apps/todo-app-ngrx/src/index.html",
+        "browser": "apps/todo-app-ngrx/src/main.ts",
+        "polyfills": ["apps/todo-app-ngrx/src/polyfills.ts"],
+        "tsConfig": "apps/todo-app-ngrx/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "favicon.ico",
+            "input": "apps/todo-app-ngrx/src",
+            "output": "/"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/todo-app-ngrx/src/assets",
+            "output": "/assets"
+          }
+        ],
+        "styles": ["apps/todo-app-ngrx/src/styles.css"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "3kb",
+              "maximumError": "4kb"
+            }
+          ],
+          "fileReplacements": [
+            {
+              "replace": "apps/todo-app-ngrx/src/environments/environment.ts",
+              "with": "apps/todo-app-ngrx/src/environments/environment.prod.ts"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "todo-app-ngrx:build:production"
+        },
+        "development": {
+          "buildTarget": "todo-app-ngrx:build:development"
+        }
+      }
+    }
+  }
+}

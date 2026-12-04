@@ -1,0 +1,73 @@
+{
+  "name": "ng-chrome-ai",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/ng-chrome-ai/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/ng-chrome-ai",
+        "browser": "apps/ng-chrome-ai/src/main.ts",
+        "tsConfig": "apps/ng-chrome-ai/tsconfig.app.json",
+        "index": "apps/ng-chrome-ai/src/index.html",
+        "assets": [
+          {
+            "glob": "favicon.ico",
+            "input": "apps/ng-chrome-ai/src",
+            "output": "/"
+          },
+          {
+            "glob": "**/*",
+            "input": "apps/ng-chrome-ai/src/assets",
+            "output": "/assets"
+          }
+        ],
+        "styles": ["apps/ng-chrome-ai/src/styles.css"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "500kb",
+              "maximumError": "1mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "8kb",
+              "maximumError": "16kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "ng-chrome-ai:build:production"
+        },
+        "development": {
+          "buildTarget": "ng-chrome-ai:build:development"
+        }
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {}
+    }
+  }
+}

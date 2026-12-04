@@ -2,13 +2,17 @@
 
 Antes `ecommerce-full-stack`. La tienda sigue siendo el núcleo: **Angular 22**, **Nx 23**, **Tailwind CSS 4** y **Cloudflare**, con tienda pública SSR y panel de administración. El `api` de la tienda es Express.
 
-Los demos importados viven en `apps/` con su propio `pnpm-lock.yaml`. No comparten el `node_modules` de la tienda: `parser-pdf-to-md` usa Angular 22.1 y TypeScript 6, y la tienda sigue en Angular 22.0.8 y TypeScript 5.9.
+Las dependencias viven en el `package.json` de la raíz. Hay un solo `package-lock.json`. Nx construye cada demo.
 
 | Demo | Cómo correrlo |
 |------|----------------|
-| `apps/parser-pdf-to-md` | `cd apps/parser-pdf-to-md && pnpm install && pnpm start` |
-| `apps/todo-app-ngrx` | `cd apps/todo-app-ngrx && pnpm install && pnpm start` |
-| `apps/nestjs-adk` | `cd apps/nestjs-adk && pnpm install && pnpm start` |
+| `ag-ui-demo` | `nx serve ag-ui-demo` |
+| `ng-chrome-ai` | `nx serve ng-chrome-ai` |
+| `parser-pdf-to-md` | `nx serve parser-pdf-to-md` |
+| `todo-app-ngrx` | `nx serve todo-app-ngrx` |
+| `nestjs-adk` | `nx serve nestjs-adk` |
+
+`apps/nestjs-adk/package.json` solo declara `"type": "module"`. Nest emite ESM y Node lo necesita junto al código. No lista dependencias. Los specs de `todo-app-ngrx` siguen escritos para Jasmine y no tienen target de test en Nx.
 
 `fastapi-adk` no está aquí. Quedó en [google-adk-examples](https://github.com/nicobytes/google-adk-examples) como `agents/fastapi-adk`.
 

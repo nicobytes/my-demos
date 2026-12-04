@@ -1,8 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { RouterOutlet } from '@angular/router';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
-import { MarkdownComponent } from 'ngx-markdown';
+import { MarkdownView } from './markdown.component';
 
 import { WindowAiService } from './services/window-ai.service';
 
@@ -15,7 +14,7 @@ type Message = {
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, MarkdownComponent, ReactiveFormsModule],
+  imports: [MarkdownView, ReactiveFormsModule],
   templateUrl: './app.component.html',
   styleUrl: './app.component.scss',
 })
