@@ -1,5 +1,5 @@
 {
-  "name": "ecommerce-full-stack",
+  "name": "my-demos",
   "version": "0.0.0",
   "private": true,
   "devDependencies": {
@@ -54,8 +54,7 @@
     "vitest": "^4.0.8",
     "webpack": "5.109.0",
     "webpack-cli": "7.2.1",
-    "webpack-dev-server": "5.2.6",
-    "@nx/playwright": "23.1.0"
+    "webpack-dev-server": "5.2.6"
   },
   "dependencies": {
     "@angular-devkit/build-angular": "22.0.8",

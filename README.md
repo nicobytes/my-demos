@@ -1,6 +1,16 @@
-# Ecommerce Full-Stack
+# my-demos
 
-Monorepo de e-commerce construido con **Angular 21**, **Nx 22**, **Tailwind CSS 4** y desplegado en **Cloudflare**. Incluye una tienda pública con SSR y un panel de administración como SPA.
+Antes `ecommerce-full-stack`. La tienda sigue siendo el núcleo: **Angular 22**, **Nx 23**, **Tailwind CSS 4** y **Cloudflare**, con tienda pública SSR y panel de administración. El `api` de la tienda es Express.
+
+Los demos importados viven en `apps/` con su propio `pnpm-lock.yaml`. No comparten el `node_modules` de la tienda: `parser-pdf-to-md` usa Angular 22.1 y TypeScript 6, y la tienda sigue en Angular 22.0.8 y TypeScript 5.9.
+
+| Demo | Cómo correrlo |
+|------|----------------|
+| `apps/parser-pdf-to-md` | `cd apps/parser-pdf-to-md && pnpm install && pnpm start` |
+| `apps/todo-app-ngrx` | `cd apps/todo-app-ngrx && pnpm install && pnpm start` |
+| `apps/nestjs-adk` | `cd apps/nestjs-adk && pnpm install && pnpm start` |
+
+`fastapi-adk` no está aquí. Quedó en [google-adk-examples](https://github.com/nicobytes/google-adk-examples) como `agents/fastapi-adk`.
 
 ## Arquitectura del monorepo
 
