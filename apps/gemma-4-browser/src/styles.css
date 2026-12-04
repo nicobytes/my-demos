@@ -1,0 +1,32 @@
+:root {
+  --blue: #4285f4;
+  --blue-d: #1a73e8;
+  --blue-50: #e8f0fe;
+  --ink: #202124;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --red: #d93025;
+  --green: #188038;
+  color: var(--ink);
+  background: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+code {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 0.86em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}

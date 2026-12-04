@@ -17,8 +17,8 @@
     "paths": {
       "@store/data-access": ["libs/data-access/src/index.ts"],
       "@store/types": ["libs/types/src/index.ts"],
-      "@store/admin/*": ["apps/admin/src/*"],
-      "@store/website/*": ["apps/website/src/*"]
+      "@store/admin/*": ["apps/store-admin/src/*"],
+      "@store/website/*": ["apps/store-website/src/*"]
     },
     "strict": false,
     "noUncheckedSideEffectImports": false,

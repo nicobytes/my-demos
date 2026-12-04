@@ -1,6 +1,6 @@
 # Data Access — Capa HTTP compartida
 
-Librería Angular con servicios HTTP para consumir la API REST del backend. Usada por ambas apps (`admin` y `website`).
+Librería Angular con servicios HTTP para consumir la API REST del backend. Usada por ambas apps (`store-admin` y `store-website`).
 
 ## Exports públicos
 

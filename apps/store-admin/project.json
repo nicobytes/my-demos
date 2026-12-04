@@ -1,9 +1,9 @@
 {
-  "name": "website",
+  "name": "store-admin",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "projectType": "application",
   "prefix": "app",
-  "sourceRoot": "apps/website/src",
+  "sourceRoot": "apps/store-admin/src",
   "tags": [],
   "targets": {
     "build": {
@@ -11,22 +11,19 @@
       "outputs": ["{options.outputPath}"],
       "defaultConfiguration": "production",
       "options": {
-        "outputPath": "dist/apps/website",
-        "browser": "apps/website/src/main.ts",
-        "tsConfig": "apps/website/tsconfig.app.json",
+        "outputPath": "dist/apps/store-admin",
+        "browser": "apps/store-admin/src/main.ts",
+        "tsConfig": "apps/store-admin/tsconfig.app.json",
         "assets": [
           {
             "glob": "**/*",
-            "input": "apps/website/public"
+            "input": "apps/store-admin/public"
           }
         ],
-        "styles": ["apps/website/src/styles.css"],
-        "server": "apps/website/src/main.server.ts",
-        "ssr": {
-          "entry": "apps/website/src/server.ts",
-          "platform": "neutral"
-        },
-        "outputMode": "server"
+        "styles": [
+          "node_modules/@angular/material/prebuilt-themes/indigo-pink.css",
+          "apps/store-admin/src/styles.css"
+        ]
       },
       "configurations": {
         "production": {
@@ -47,13 +44,7 @@
         "development": {
           "optimization": false,
           "extractLicenses": false,
-          "sourceMap": true,
-          "fileReplacements": [
-            {
-              "replace": "apps/website/src/environments/environment.ts",
-              "with": "apps/website/src/environments/environment.development.ts"
-            }
-          ]
+          "sourceMap": true
         }
       }
     },
@@ -63,10 +54,10 @@
       "defaultConfiguration": "development",
       "configurations": {
         "production": {
-          "buildTarget": "website:build:production"
+          "buildTarget": "store-admin:build:production"
         },
         "development": {
-          "buildTarget": "website:build:development"
+          "buildTarget": "store-admin:build:development"
         }
       }
     },
@@ -91,8 +82,8 @@
       "continuous": true,
       "executor": "@nx/web:file-server",
       "options": {
-        "buildTarget": "website:build",
-        "staticFilePath": "dist/apps/website/browser",
+        "buildTarget": "store-admin:build",
+        "staticFilePath": "dist/apps/store-admin/browser",
         "spa": true
       }
     },
@@ -100,7 +91,7 @@
       "dependsOn": ["build"],
       "executor": "nx:run-commands",
       "options": {
-        "command": "npx wrangler pages deploy dist/apps/website/browser --project-name=nicobytes-store-website-spa"
+        "command": "npx wrangler pages deploy dist/apps/store-admin/browser --project-name=nicobytes-store-admin"
       }
     }
   }

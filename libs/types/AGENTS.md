@@ -1,6 +1,6 @@
 # Types — Interfaces del dominio
 
-Librería TypeScript pura con las interfaces compartidas del dominio. Usada por `data-access`, `admin` y `website`.
+Librería TypeScript pura con las interfaces compartidas del dominio. Usada por `data-access`, `store-admin` y `store-website`.
 
 ## Interfaces
 

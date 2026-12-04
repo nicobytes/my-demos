@@ -1,4 +1,4 @@
-name: Admin Deployment
+name: Store admin deployment
 
 on:
   push:
@@ -26,20 +26,20 @@ jobs:
       - name: Set Nx SHAs
         uses: nrwl/nx-set-shas@v5
 
-      - name: Check if admin is affected
+      - name: Check if store-admin is affected
         id: affected
         run: |
-          PROJECTS=$(npx nx show projects --affected --projects=admin)
+          PROJECTS=$(npx nx show projects --affected --projects=store-admin)
           if [ -n "$PROJECTS" ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
             echo "deploy=false" >> "$GITHUB_OUTPUT"
-            echo "admin not affected — skipping deploy"
+            echo "store-admin not affected — skipping deploy"
           fi
 
-      - name: Build admin
+      - name: Build store-admin
         if: steps.affected.outputs.deploy == 'true'
-        run: npx nx build admin
+        run: npx nx build store-admin
 
       - name: Deploy Page
         if: steps.affected.outputs.deploy == 'true'
@@ -47,4 +47,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist/apps/admin/browser --project-name=nicobytes-store-admin
+          command: pages deploy dist/apps/store-admin/browser --project-name=nicobytes-store-admin

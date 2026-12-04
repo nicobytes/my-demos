@@ -1,4 +1,4 @@
-# Website — Tienda pública
+# store-website — Tienda pública
 
 Angular 21 con SSR, hidratación incremental, detección de cambios zoneless y plataforma neutral (Cloudflare Workers / Fetch API).
 
@@ -64,7 +64,7 @@ Todas las rutas hijas se renderizan dentro de `LayoutComponent` (header + router
 
 ## Path alias
 
-`@store/website/*` mapea a `apps/website/src/*` (definido en `tsconfig.base.json`).
+`@store/website/*` mapea a `apps/store-website/src/*` (definido en `tsconfig.base.json`).
 
 ## Archivos clave
 
@@ -91,8 +91,8 @@ Todas las rutas hijas se renderizan dentro de `LayoutComponent` (header + router
 ## Comandos
 
 ```bash
-pnpm nx serve website        # Dev server con SSR
-pnpm nx build website        # Build de producción
-pnpm nx test website         # Tests unitarios
-pnpm nx lint website         # Linting
+pnpm nx serve store-website  # Dev server con SSR
+pnpm nx build store-website  # Build de producción
+pnpm nx test store-website   # Tests unitarios
+pnpm nx lint store-website   # Linting
 ```

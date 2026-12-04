@@ -1,4 +1,4 @@
-name: Website Deployment
+name: Store website deployment
 
 on:
   push:
@@ -26,20 +26,20 @@ jobs:
       - name: Set Nx SHAs
         uses: nrwl/nx-set-shas@v5
 
-      - name: Check if website is affected
+      - name: Check if store-website is affected
         id: affected
         run: |
-          PROJECTS=$(npx nx show projects --affected --projects=website)
+          PROJECTS=$(npx nx show projects --affected --projects=store-website)
           if [ -n "$PROJECTS" ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
             echo "deploy=false" >> "$GITHUB_OUTPUT"
-            echo "website not affected — skipping deploy"
+            echo "store-website not affected — skipping deploy"
           fi
 
-      - name: Build website
+      - name: Build store-website
         if: steps.affected.outputs.deploy == 'true'
-        run: npx nx build website
+        run: npx nx build store-website
 
       - name: Deploy SPA
         if: steps.affected.outputs.deploy == 'true'
@@ -47,4 +47,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist/apps/website/browser --project-name=nicobytes-store-website-spa
+          command: pages deploy dist/apps/store-website/browser --project-name=nicobytes-store-website-spa

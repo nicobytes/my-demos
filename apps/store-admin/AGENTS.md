@@ -1,4 +1,4 @@
-# Admin — Panel de administración
+# store-admin — Panel de administración
 
 SPA Angular 21 (browser-only, sin SSR) con Angular Material y Tailwind CSS 4.
 
@@ -36,7 +36,7 @@ La ruta raíz (`/`) redirige a `/auth/login`. Todas las rutas bajo `/admin` est�
 
 ## Path alias
 
-`@store/admin/*` mapea a `apps/admin/src/*` (definido en `tsconfig.base.json`).
+`@store/admin/*` mapea a `apps/store-admin/src/*` (definido en `tsconfig.base.json`).
 
 ## Archivos clave
 
@@ -62,8 +62,8 @@ La ruta raíz (`/`) redirige a `/auth/login`. Todas las rutas bajo `/admin` est�
 ## Comandos
 
 ```bash
-pnpm nx serve admin          # Dev server en http://localhost:4200
-pnpm nx build admin          # Build de producción
-pnpm nx test admin           # Tests unitarios
-pnpm nx lint admin           # Linting
+pnpm nx serve store-admin   # Dev server en http://localhost:4200
+pnpm nx build store-admin   # Build de producción
+pnpm nx test store-admin    # Tests unitarios
+pnpm nx lint store-admin    # Linting
 ```

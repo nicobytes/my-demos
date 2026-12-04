@@ -1,0 +1,80 @@
+{
+  "name": "gemma-4-browser",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/gemma-4-browser/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/gemma-4-browser",
+        "browser": "apps/gemma-4-browser/src/main.ts",
+        "tsConfig": "apps/gemma-4-browser/tsconfig.app.json",
+        "index": "apps/gemma-4-browser/src/index.html",
+        "assets": [
+          {
+            "glob": "favicon.ico",
+            "input": "apps/gemma-4-browser/src",
+            "output": "/"
+          },
+          {
+            "glob": "**/*",
+            "input": "node_modules/@litert-lm/core/wasm",
+            "output": "/litert-lm"
+          }
+        ],
+        "styles": ["apps/gemma-4-browser/src/styles.css"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1mb",
+              "maximumError": "2mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "8kb",
+              "maximumError": "16kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "options": {
+        "port": 4320,
+        "headers": {
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Embedder-Policy": "require-corp"
+        }
+      },
+      "defaultConfiguration": "development",
+      "configurations": {
+        "production": {
+          "buildTarget": "gemma-4-browser:build:production"
+        },
+        "development": {
+          "buildTarget": "gemma-4-browser:build:development"
+        }
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {}
+    }
+  }
+}

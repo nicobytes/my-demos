@@ -13,22 +13,22 @@ npm install
 <table>
   <tr>
     <td width="340" valign="top">
-      <img src="docs/thumbs/website.jpg" width="320" alt="About de NgStore, la tienda pública">
+      <img src="docs/thumbs/store-website.jpg" width="320" alt="About de NgStore, la tienda pública">
       <br>
-      <strong>website</strong>
+      <strong>store-website</strong>
       <br>
       Tienda pública NgStore. SSR, zoneless, Tailwind y daisyUI.
       <br>
-      <code>npx nx serve website</code>
+      <code>npx nx serve store-website</code>
     </td>
     <td width="340" valign="top">
-      <img src="docs/thumbs/admin.jpg" width="320" alt="Login del panel de administración">
+      <img src="docs/thumbs/store-admin.jpg" width="320" alt="Login del panel de administración">
       <br>
-      <strong>admin</strong>
+      <strong>store-admin</strong>
       <br>
       Panel de la tienda. SPA con Angular Material.
       <br>
-      <code>npx nx serve admin</code>
+      <code>npx nx serve store-admin</code>
     </td>
   </tr>
   <tr>
@@ -71,6 +71,17 @@ npm install
       <code>npx nx serve ng-chrome-ai</code>
     </td>
   </tr>
+  <tr>
+    <td width="340" valign="top">
+      <img src="docs/thumbs/gemma-4-browser.jpg" width="320" alt="Pantalla para cargar Gemma 4 E2B en el navegador">
+      <br>
+      <strong>gemma-4-browser</strong>
+      <br>
+      Gemma 4 E2B en el navegador, con Angular y LiteRT-LM. El modelo corre en WebGPU y la respuesta llega token a token.
+      <br>
+      <code>npx nx serve gemma-4-browser</code>
+    </td>
+  </tr>
 </table>
 
 ## Sin pantalla
@@ -84,11 +95,11 @@ npm install
 
 ## Librerías de la tienda
 
-`website` y `admin` comparten dos libs:
+`store-website` y `store-admin` comparten dos libs:
 
 | Lib | Qué guarda |
 |-----|------------|
 | `data-access` | `ProductService` y `CategoryService` |
 | `types` | `Product`, `Category`, `User` |
 
-Los alias están en `tsconfig.base.json`: `@store/data-access`, `@store/types`, `@store/admin/*`, `@store/website/*`.
+Los alias están en `tsconfig.base.json`: `@store/data-access`, `@store/types`, `@store/admin/*` (`apps/store-admin`), `@store/website/*` (`apps/store-website`).
