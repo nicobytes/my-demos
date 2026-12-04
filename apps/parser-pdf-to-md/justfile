@@ -1,0 +1,11 @@
+install:
+    pnpm install
+
+serve:
+    pnpm start
+
+build:
+    pnpm run build
+
+test:
+    pnpm test

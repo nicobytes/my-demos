@@ -1,0 +1,4 @@
+- [x] SSR + `.env` + `/api/pdf-inspector` + `/api/tomarkdown`
+- [x] Client services
+- [x] Dropzone + ComparePage + ResultPanel + MarkdownView
+- [x] Smoke test with a real PDF
