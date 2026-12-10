@@ -58,6 +58,9 @@
       "continuous": true,
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
+      "readyWhen": {
+        "signal": true
+      },
       "configurations": {
         "production": {
           "buildTarget": "store-admin:build:production"
@@ -91,7 +94,11 @@
         "buildTarget": "store-admin:build",
         "staticFilePath": "dist/apps/store-admin/browser",
         "spa": true
-      }
+      },
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"]
     },
     "deploy": {
       "dependsOn": ["build"],

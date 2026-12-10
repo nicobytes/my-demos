@@ -63,6 +63,9 @@
         "development": {
           "buildTarget": "ng-chrome-ai:build:development"
         }
+      },
+      "readyWhen": {
+        "signal": true
       }
     },
     "test": {

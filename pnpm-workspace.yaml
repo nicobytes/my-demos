@@ -1,0 +1,32 @@
+# Un solo package.json en la raíz. Las apps de Nx no son paquetes del workspace.
+# strictPeerDependencies y autoInstallPeers sustituyen el legacy-peer-deps de npm.
+strictPeerDependencies: false
+autoInstallPeers: false
+
+# Este repo no instala agent skills que traigan las dependencias.
+skills:
+  dirs: []
+
+allowBuilds:
+  # Telemetría o scripts que el toolchain no necesita.
+  "@google/genai": false
+  "@hashbrownai/angular": false
+  "@hashbrownai/core": false
+  "@hashbrownai/google": false
+  "@hashbrownai/openai": false
+  "@scarf/scarf": false
+  core-js-pure: false
+  # Binarios nativos que usan Nx, esbuild y las apps.
+  "@parcel/watcher": true
+  "@swc/core": true
+  better-sqlite3: true
+  cpu-features: true
+  esbuild: true
+  fsevents: true
+  lmdb: true
+  msgpackr-extract: true
+  nx: true
+  onnxruntime-node: true
+  protobufjs: true
+  sqlite3: true
+  ssh2: true

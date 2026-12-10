@@ -1,0 +1,35 @@
+<main>
+  <header>
+    <p class="eyebrow">A2UI · ADK</p>
+    <h1>Vuelos</h1>
+  </header>
+
+  <section class="thread" aria-live="polite">
+    @for (line of lines(); track $index) {
+    <p class="line" [class.user]="line.role === 'user'">{{ line.text }}</p>
+    }
+    <app-agent-surfaces />
+  </section>
+
+  @if (error(); as message) {
+  <p class="error" role="alert">{{ message }}</p>
+  }
+
+  <form (submit)="submit($event)">
+    <label class="sr" for="prompt">Mensaje</label>
+    <input
+      id="prompt"
+      name="prompt"
+      [value]="draft()"
+      (input)="draft.set($any($event.target).value)"
+      (keydown)="onKey($event)"
+      placeholder="Pide un vuelo"
+      autocomplete="off"
+    />
+    <button type="submit" [disabled]="busy() || !draft().trim()">Enviar</button>
+  </form>
+
+  <button type="button" class="demo" (click)="useDemo()">
+    {{ demoPrompt }}
+  </button>
+</main>

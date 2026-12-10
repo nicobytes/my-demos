@@ -65,6 +65,9 @@
         "development": {
           "buildTarget": "parser-pdf-to-md:build:development"
         }
+      },
+      "readyWhen": {
+        "signal": true
       }
     },
     "test": {

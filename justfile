@@ -65,11 +65,11 @@ ng-chrome-ai-serve:
 ng-chrome-ai-build:
   npx nx build ng-chrome-ai
 
-gemma-4-browser-serve:
-  npx nx serve gemma-4-browser
+ai-edge-browser-serve:
+  npx nx serve ai-edge-browser
 
-gemma-4-browser-build:
-  npx nx build gemma-4-browser
+ai-edge-browser-build:
+  npx nx build ai-edge-browser
 
 nestjs-adk-serve:
   npx nx serve nestjs-adk

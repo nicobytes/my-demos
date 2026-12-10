@@ -1,0 +1,93 @@
+{
+  "name": "ai-edge-browser",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "prefix": "app",
+  "sourceRoot": "apps/ai-edge-browser/src",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@angular/build:application",
+      "outputs": ["{options.outputPath}"],
+      "defaultConfiguration": "production",
+      "options": {
+        "outputPath": "dist/apps/ai-edge-browser",
+        "browser": "apps/ai-edge-browser/src/main.ts",
+        "tsConfig": "apps/ai-edge-browser/tsconfig.app.json",
+        "index": "apps/ai-edge-browser/src/index.html",
+        "assets": [
+          {
+            "glob": "favicon.ico",
+            "input": "apps/ai-edge-browser/src",
+            "output": "/"
+          },
+          {
+            "glob": "**/*",
+            "input": "node_modules/@litert-lm/core/wasm",
+            "output": "/litert-lm"
+          },
+          {
+            "glob": "ort-wasm-simd-threaded*.wasm",
+            "input": "node_modules/onnxruntime-web/dist",
+            "output": "/ort"
+          },
+          {
+            "glob": "ort-wasm-simd-threaded*.mjs",
+            "input": "node_modules/onnxruntime-web/dist",
+            "output": "/ort"
+          }
+        ],
+        "styles": ["apps/ai-edge-browser/src/styles.css"]
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            {
+              "type": "initial",
+              "maximumWarning": "1mb",
+              "maximumError": "2mb"
+            },
+            {
+              "type": "anyComponentStyle",
+              "maximumWarning": "8kb",
+              "maximumError": "16kb"
+            }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true
+        }
+      }
+    },
+    "serve": {
+      "continuous": true,
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "options": {
+        "port": 4320,
+        "headers": {
+          "Cross-Origin-Opener-Policy": "same-origin",
+          "Cross-Origin-Embedder-Policy": "require-corp"
+        }
+      },
+      "configurations": {
+        "production": {
+          "buildTarget": "ai-edge-browser:build:production"
+        },
+        "development": {
+          "buildTarget": "ai-edge-browser:build:development"
+        }
+      },
+      "readyWhen": {
+        "signal": true
+      }
+    },
+    "test": {
+      "executor": "@angular/build:unit-test",
+      "options": {}
+    }
+  }
+}

@@ -1,0 +1,200 @@
+<div class="app" [class.chat-open]="chatOpen()">
+<div class="shell">
+<main class="stage">
+<div class="page">
+  <a class="back" routerLink="/">All demos</a>
+  <header class="hero">
+    <p class="kicker">On device · LiteRT-LM · WebGPU</p>
+    <h1>Angular + Gemma 4</h1>
+    <p class="lede">
+      The prompt never leaves this browser. After the model is cached, it still
+      answers with Wi-Fi off.
+    </p>
+  </header>
+
+  @if (!llm.webGpu()) {
+    <p class="banner" role="alert">
+      WebGPU is required. This browser does not expose
+      <code>navigator.gpu</code>, so Gemma 4 cannot run here. Use current
+      Chrome or Edge on a machine with a GPU.
+    </p>
+  }
+
+  <section class="panel" aria-labelledby="load-heading">
+    <div class="panel-head">
+      <h2 id="load-heading">Load the model</h2>
+      <p class="status" [attr.data-state]="llm.status()">{{ llm.status() }}</p>
+    </div>
+    <p class="model"><code>{{ model }}</code></p>
+    <p class="note">
+      The first download is about 2 GB. Gemma is gated.
+      <a
+        href="https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm"
+        target="_blank"
+        rel="noopener noreferrer"
+        >Accept the license</a
+      >, then paste a read token. It stays in this tab. Nothing in this repo
+      contains a token.
+    </p>
+
+    <label class="field" for="hf-token">Hugging Face token</label>
+    <input
+      id="hf-token"
+      type="password"
+      autocomplete="off"
+      spellcheck="false"
+      [value]="token"
+      [disabled]="llm.status() !== 'idle'"
+      (input)="onToken($any($event.target).value)"
+    />
+
+    <button
+      type="button"
+      class="primary"
+      [disabled]="!llm.webGpu() || llm.status() !== 'idle'"
+      (click)="load()"
+    >
+      Load Gemma 4 E2B
+    </button>
+
+    @if (llm.status() === 'loading') {
+      <p class="detail">{{ llm.detail() }}</p>
+      @if (llm.progress(); as progress) {
+        <div
+          class="bar"
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-valuenow]="percent(progress)"
+          [attr.aria-label]="llm.detail()"
+        >
+          <span [style.width.%]="percent(progress)"></span>
+        </div>
+        <p class="meta">
+          @if (progress.totalBytes) {
+            {{ formatBytes(progress.loadedBytes) }} /
+            {{ formatBytes(progress.totalBytes) }}
+          } @else {
+            {{ formatBytes(progress.loadedBytes) }}
+          }
+          @if (progress.fromCache) {
+            · from cache
+          }
+        </p>
+      }
+    }
+
+    @if (llm.status() === 'ready' && llm.offlineReady()) {
+      <p class="ok">Cached on this device. Turn Wi-Fi off and ask again.</p>
+    } @else if (llm.status() === 'ready') {
+      <p class="note">
+        Loaded for this tab. The browser did not keep a cache copy, so the next
+        visit downloads it again.
+      </p>
+    }
+  </section>
+
+  @if (llm.status() !== 'ready' && llm.error(); as message) {
+    <p class="banner" role="alert">{{ message }}</p>
+  }
+</div>
+</main>
+
+<aside class="dock" aria-labelledby="chat-heading">
+  <header class="dock-head">
+    <div>
+      <h2 id="chat-heading">Chat</h2>
+      @if (llm.tokensPerSecond(); as rate) {
+        <p class="rate">{{ rate.toFixed(1) }} tokens/s</p>
+      }
+    </div>
+    <button type="button" class="dock-close" (click)="chatOpen.set(false)">
+      Close
+    </button>
+  </header>
+
+  <p class="sr" role="status">
+    @if (llm.generating()) {
+      Gemma is writing.
+    }
+  </p>
+
+  <div #thread class="thread" role="log" aria-live="off" aria-label="Conversation">
+    @if (llm.messages().length === 0) {
+      <p class="empty">
+        Load the model, then send a message. The reply stays in this column and
+        renders as Markdown, including code.
+      </p>
+    }
+    @for (turn of llm.messages(); track $index) {
+      <article
+        class="bubble"
+        [class.user]="turn.role === 'user'"
+        [class.assistant]="turn.role === 'assistant'"
+        [attr.aria-busy]="
+          turn.role === 'assistant' && llm.generating() && $last ? true : null
+        "
+      >
+        <p class="who">{{ turn.role === 'user' ? 'You' : 'Gemma 4' }}</p>
+        @if (turn.role === 'assistant' && !turn.text && llm.generating()) {
+          <p class="text pending">Writing…</p>
+        } @else if (turn.role === 'assistant') {
+          <app-markdown [data]="turn.text" />
+        } @else {
+          <p class="text">{{ turn.text }}</p>
+        }
+      </article>
+    }
+  </div>
+
+  @if (llm.status() === 'ready' && llm.error(); as message) {
+    <p class="banner dock-banner" role="alert">{{ message }}</p>
+  }
+
+  <form class="composer" (submit)="send($event)">
+    <div class="chips">
+      @for (suggestion of suggestions; track suggestion) {
+        <button type="button" class="chip" (click)="usePrompt(suggestion)">
+          {{ suggestion }}
+        </button>
+      }
+    </div>
+    <label class="sr" for="prompt">Message</label>
+    <textarea
+      id="prompt"
+      rows="3"
+      placeholder="Message Gemma…"
+      [value]="prompt"
+      [disabled]="llm.status() !== 'ready' || llm.generating()"
+      (input)="prompt = $any($event.target).value"
+      (keydown)="onPromptKey($event)"
+    ></textarea>
+    <div class="actions">
+      <button
+        type="submit"
+        class="primary"
+        [disabled]="
+          llm.status() !== 'ready' || llm.generating() || !prompt.trim()
+        "
+      >
+        Send
+      </button>
+      @if (llm.generating()) {
+        <button type="button" (click)="llm.stop()">Stop</button>
+      }
+    </div>
+  </form>
+</aside>
+</div>
+
+<button
+  type="button"
+  class="scrim"
+  aria-label="Close chat"
+  (click)="chatOpen.set(false)"
+></button>
+
+<button type="button" class="dock-toggle" (click)="chatOpen.set(true)">
+  Open chat
+</button>
+</div>

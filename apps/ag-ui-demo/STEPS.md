@@ -3,30 +3,44 @@
 ### 1. Install Hashbrown packages
 
 ```bash
-npm install @hashbrownai/{core,angular,google} --save
-npm install @hashbrownai/{core,angular,openai} --save
+HASHBROWN_TELEMETRY_DISABLED=1 npm install @hashbrownai/{core,angular,google}@0.8.3 @google/genai @ag-ui/core @ag-ui/encoder --save
 ```
 
 ### 2. Server config:
 
+The route receives an AG-UI `RunAgentInput` and writes AG-UI events as SSE. The model stays on the server. This repo already does that in `apps/api-hashbrow` (`POST /api/chat`, Gemini).
+
 ```ts
-// server.ts
+import type { RunAgentInput } from '@ag-ui/core';
+import { EventEncoder } from '@ag-ui/encoder';
 import { HashbrownGoogle } from '@hashbrownai/google';
 
 app.use(express.json());
 app.post('/api/chat', async (req, res) => {
+  const abortController = new AbortController();
+  req.once('aborted', () => abortController.abort());
+  res.once('close', () => abortController.abort());
+
   const stream = HashbrownGoogle.stream.text({
     apiKey: process.env['GOOGLE_API_KEY'] ?? '',
-    request: req.body, // must be Chat.Api.CompletionCreateParams
+    model: process.env['GOOGLE_MODEL'] ?? 'gemini-2.5-flash',
+    input: req.body as RunAgentInput,
+    signal: abortController.signal,
   });
+  const encoder = new EventEncoder();
 
-  res.header('Content-Type', 'application/octet-stream');
+  res.header('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.header('Content-Type', encoder.getContentType());
+  res.header('Connection', 'keep-alive');
+  res.flushHeaders();
 
-  for await (const chunk of stream) {
-    res.write(chunk); // Pipe each encoded frame as it arrives
+  for await (const event of stream) {
+    res.write(encoder.encodeSSE(event));
   }
 
-  res.end();
+  if (!res.writableEnded) {
+    res.end();
+  }
 });
 ```
 
@@ -36,6 +50,7 @@ app.post('/api/chat', async (req, res) => {
 
 ```
 GOOGLE_API_KEY=your-google-api-key
+GOOGLE_MODEL=gemini-2.5-flash
 ```
 
 ### 4. Client config:
@@ -46,8 +61,7 @@ import { provideHashbrown } from '@hashbrownai/angular';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideHashbrown({
-      baseUrl: '/api/chat',
-      emulateStructuredOutput: true,
+      baseUrl: 'http://localhost:3333/api/chat',
     }),
   ],
 };
@@ -68,7 +82,6 @@ import { chatResource } from '@hashbrownai/angular';
 })
 export class App {
   chat = chatResource({
-    model: 'gemini-2.5-flash',
     system: 'You are a helpful assistant that can answer questions and help with tasks.',
   });
 }
@@ -159,7 +172,6 @@ export class Chat {
 
   userMessage = signal<string>('');
   chat = uiChatResource({
-    model: 'gemini-2.5-flash',
     system: 'You are a helpful assistant that can answer questions and help with tasks.',
     components: [AiMarkdownComponent],
   });
@@ -197,7 +209,6 @@ export const getProductsTool = createTool({
 
 ```ts
 chat = uiChatResource({
-  model: 'gemini-2.5-flash',
   system: 'You are a helpful assistant that can answer questions and help with tasks.',
   tools: [getProductsTool], // Add your tools here
   components: [AiMarkdownComponent], // Add your components here
@@ -208,7 +219,6 @@ chat = uiChatResource({
 
 ```ts
 chat = uiChatResource({
-  model: 'gemini-2.5-flash',
   system: 'You are a helpful assistant that can answer questions and help with tasks.',
   tools: [getProductsTool], // Add your tools here
   components: [AiMarkdownComponent, AiChatProductListComponent], // Add your components here

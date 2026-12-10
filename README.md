@@ -2,10 +2,10 @@
 
 Monorepo de demos. Antes se llamaba `ecommerce-full-stack`. La tienda sigue en el centro, y alrededor están los demos de Angular y Nest que antes vivían en repos sueltos.
 
-Nx 23 arma el workspace. Angular 22, Tailwind 4 y un solo `package.json` en la raíz. Un solo `package-lock.json`.
+Nx 24 arma el workspace. Angular 22, Tailwind 4 y un solo `package.json` en la raíz. El lockfile es `pnpm-lock.yaml`.
 
 ```bash
-npm install
+pnpm install
 ```
 
 ## Apps
@@ -19,7 +19,7 @@ npm install
       <br>
       Tienda pública NgStore. SSR, zoneless, Tailwind y daisyUI.
       <br>
-      <code>npx nx serve store-website</code>
+      <code>pnpm nx serve store-website</code>
     </td>
     <td width="340" valign="top">
       <img src="docs/thumbs/store-admin.jpg" width="320" alt="Login del panel de administración">
@@ -28,7 +28,7 @@ npm install
       <br>
       Panel de la tienda. SPA con Angular Material.
       <br>
-      <code>npx nx serve store-admin</code>
+      <code>pnpm nx serve store-admin</code>
     </td>
   </tr>
   <tr>
@@ -39,7 +39,7 @@ npm install
       <br>
       Suelta un PDF y compara dos parsers de Markdown, uno al lado del otro.
       <br>
-      <code>npx nx serve parser-pdf-to-md</code>
+      <code>pnpm nx serve parser-pdf-to-md</code>
     </td>
     <td width="340" valign="top">
       <img src="docs/thumbs/todo-app-ngrx.jpg" width="320" alt="Lista My Day con tres tareas">
@@ -48,7 +48,7 @@ npm install
       <br>
       Lista de tareas al estilo TodoMVC, con NgRx Signal Store.
       <br>
-      <code>npx nx serve todo-app-ngrx</code>
+      <code>pnpm nx serve todo-app-ngrx</code>
     </td>
   </tr>
   <tr>
@@ -59,7 +59,7 @@ npm install
       <br>
       Chat con Hashbrown. El cajón de la derecha es la conversación.
       <br>
-      <code>npx nx serve ag-ui-demo</code>
+      <code>pnpm nx serve ag-ui-demo</code>
     </td>
     <td width="340" valign="top">
       <img src="docs/thumbs/ng-chrome-ai.jpg" width="320" alt="Artículo sobre Tarija renderizado en el demo de Chrome AI">
@@ -68,18 +68,19 @@ npm install
       <br>
       Artículo en Markdown y un chat que usa el modelo de Chrome (<code>window.ai</code>).
       <br>
-      <code>npx nx serve ng-chrome-ai</code>
+      <code>pnpm nx serve ng-chrome-ai</code>
     </td>
   </tr>
   <tr>
-    <td width="340" valign="top">
+    <td colspan="2" valign="top">
       <img src="docs/thumbs/gemma-4-browser.jpg" width="320" alt="Pantalla para cargar Gemma 4 E2B en el navegador">
+      <img src="docs/thumbs/phi-browser.jpg" width="320" alt="Pantalla para cargar Phi-4-mini en el navegador">
       <br>
-      <strong>gemma-4-browser</strong>
+      <strong>ai-edge-browser</strong>
       <br>
-      Gemma 4 E2B en el navegador, con Angular y LiteRT-LM. El modelo corre en WebGPU y la respuesta llega token a token.
+      Gemma 4 con LiteRT-LM en <code>/gemma</code> y Phi-4-mini con Transformers.js en <code>/phi</code>. Los dos corren en WebGPU.
       <br>
-      <code>npx nx serve gemma-4-browser</code>
+      <code>pnpm nx serve ai-edge-browser</code>
     </td>
   </tr>
 </table>
@@ -88,9 +89,9 @@ npm install
 
 | Proyecto | Qué es | Cómo correrlo |
 |----------|--------|----------------|
-| `api-hashbrow` | API Express de la tienda y del chat. Escucha en el puerto 3333. | `npx nx serve api-hashbrow` |
-| `store-api` | API REST de la tienda (NestJS y SQLite en memoria). Escucha en el puerto 3001. | `npx nx serve store-api` |
-| `nestjs-adk` | Agentes con Google ADK, cola BullMQ y un adaptador de WhatsApp. Hace falta Redis. | `npx nx serve nestjs-adk` |
+| `api-hashbrow` | API Express de la tienda y del chat. Escucha en el puerto 3333. | `pnpm nx serve api-hashbrow` |
+| `store-api` | API REST de la tienda (NestJS y SQLite en memoria). Escucha en el puerto 3001. | `pnpm nx serve store-api` |
+| `nestjs-adk` | Agentes con Google ADK, cola BullMQ y un adaptador de WhatsApp. Hace falta Redis. | `pnpm nx serve nestjs-adk` |
 
 `fastapi-adk` no está en este repo. Quedó en [google-adk-examples](https://github.com/nicobytes/google-adk-examples), en `agents/fastapi-adk`.
 
@@ -99,9 +100,9 @@ npm install
 `store-website`, `store-admin` y `ag-ui-demo` leen productos de `store-api` en desarrollo. Levanta primero la API y luego el frontend, cada uno en su terminal:
 
 ```bash
-npx nx serve store-api
-npx nx serve store-website   # puerto 4300
-npx nx serve store-admin     # puerto 4200
+pnpm nx serve store-api
+pnpm nx serve store-website   # puerto 4300
+pnpm nx serve store-admin     # puerto 4200
 ```
 
 Los builds de producción todavía apuntan a `api.escuelajs.co`, que ya no responde. Detalles en [apps/store-api](apps/store-api/README.md).

@@ -1,0 +1,23 @@
+<main class="stage">
+  <div class="page">
+    <header class="hero">
+      <p class="kicker">On device · WebGPU</p>
+      <h1>Two models, one chat</h1>
+      <p class="lede">
+        The prompt stays in this browser. Pick a runtime. Gemma uses LiteRT-LM.
+        Phi uses Transformers.js.
+      </p>
+    </header>
+
+    <nav class="choices" aria-label="Demos">
+      <a class="choice" routerLink="/gemma">
+        <strong>Gemma 4 E2B</strong>
+        <span>LiteRT-LM. About 2 GB. Needs a Hugging Face read token.</span>
+      </a>
+      <a class="choice" routerLink="/phi">
+        <strong>Phi-4-mini</strong>
+        <span>Transformers.js and ONNX. About 2.9 GB. No token.</span>
+      </a>
+    </nav>
+  </div>
+</main>

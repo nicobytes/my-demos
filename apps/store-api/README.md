@@ -3,7 +3,7 @@
 API REST de la tienda. Viene de [PlatziLabs/fake-api-backend](https://github.com/PlatziLabs/fake-api-backend), importada con su historial y adaptada a este monorepo (NestJS 12, TypeORM, SQLite en memoria). Solo REST: la parte GraphQL del original se quitó.
 
 ```bash
-npx nx serve store-api
+pnpm nx serve store-api
 ```
 
 - API: http://localhost:3001/api/v1

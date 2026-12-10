@@ -14,14 +14,19 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.23.0
+
       - name: Use Node.js 22
         uses: actions/setup-node@v7
         with:
           node-version: 22
-          cache: npm
+          cache: pnpm
 
       - name: Install Dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Set Nx SHAs
         uses: nrwl/nx-set-shas@v5
@@ -29,7 +34,7 @@ jobs:
       - name: Check if store-website is affected
         id: affected
         run: |
-          PROJECTS=$(npx nx show projects --affected --projects=store-website)
+          PROJECTS=$(pnpm nx show projects --affected --projects=store-website)
           if [ -n "$PROJECTS" ]; then
             echo "deploy=true" >> "$GITHUB_OUTPUT"
           else
@@ -39,7 +44,7 @@ jobs:
 
       - name: Build store-website
         if: steps.affected.outputs.deploy == 'true'
-        run: npx nx build store-website
+        run: pnpm nx build store-website
 
       - name: Deploy SPA
         if: steps.affected.outputs.deploy == 'true'

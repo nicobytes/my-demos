@@ -1,0 +1,29 @@
+:root {
+  --blue: #1a73e8;
+  --blue-d: #174ea6;
+  --blue-50: #e8f0fe;
+  --ink: #202124;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --red: #d93025;
+  --a2ui-color-primary: #1a73e8;
+  --a2ui-color-on-primary: #fff;
+  --a2ui-font-family: ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+  background: #fff;
+  font-family: var(--a2ui-font-family);
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}

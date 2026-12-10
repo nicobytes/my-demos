@@ -3,10 +3,11 @@
  * This is only a minimal backend to get started.
  */
 
-import type { Chat } from '@hashbrownai/core';
+import type { RunAgentInput } from '@ag-ui/core';
+import { EventEncoder } from '@ag-ui/encoder';
 import { HashbrownGoogle } from '@hashbrownai/google';
 import { HashbrownOpenAI } from '@hashbrownai/openai';
-import express from 'express';
+import express, { type Request, type Response } from 'express';
 import * as path from 'path';
 
 const app = express();
@@ -50,68 +51,79 @@ app.get('/api', (req, res) => {
   res.send({ message: 'Welcome to api!' });
 });
 
-app.post('/api/chat/google', async (req, res) => {
+const googleChat = async (req: Request, res: Response) => {
   const apiKey = process.env.GOOGLE_API_KEY;
   if (!apiKey) {
     res.status(500).json({ error: 'Missing GOOGLE_API_KEY' });
     return;
   }
 
-  try {
-    const stream = HashbrownGoogle.stream.text({
+  await writeAgUi(req, res, (signal) =>
+    HashbrownGoogle.stream.text({
       apiKey,
-      request: req.body as Chat.Api.CompletionCreateParams,
-    });
+      model: process.env.GOOGLE_MODEL ?? 'gemini-2.5-flash',
+      input: req.body as RunAgentInput,
+      signal,
+    }),
+  );
+};
 
-    res.setHeader('Content-Type', 'application/octet-stream');
+app.post('/api/chat', googleChat);
+app.post('/api/chat/google', googleChat);
 
-    for await (const chunk of stream) {
-      res.write(chunk);
-    }
-    res.end();
-  } catch (err) {
-    const message = err instanceof Error ? err.message : String(err);
-    if (!res.headersSent) {
-      res.status(500).json({ error: message });
-      return;
-    }
-    res.end();
-  }
-});
-
-app.post('/api/chat', async (req, res) => {
+app.post('/api/chat/openai', async (req, res) => {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     res.status(500).json({ error: 'Missing OPENAI_API_KEY' });
     return;
   }
 
-  try {
-    const stream = HashbrownOpenAI.stream.text({
+  await writeAgUi(req, res, (signal) =>
+    HashbrownOpenAI.stream.text({
       apiKey,
-      request: req.body as Chat.Api.CompletionCreateParams,
-    });
+      model: process.env.OPENAI_MODEL ?? 'gpt-5.5-2026-04-23',
+      input: req.body as RunAgentInput,
+      signal,
+    }),
+  );
+});
 
-    res.setHeader('Content-Type', 'application/octet-stream');
+async function writeAgUi(
+  req: Request,
+  res: Response,
+  open: (signal: AbortSignal) => AsyncIterable<Parameters<EventEncoder['encodeSSE']>[0]>,
+): Promise<void> {
+  const abortController = new AbortController();
+  req.once('aborted', () => abortController.abort());
+  res.once('close', () => abortController.abort());
 
-    for await (const chunk of stream) {
-      res.write(chunk);
+  const encoder = new EventEncoder();
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Content-Type', encoder.getContentType());
+  res.setHeader('Connection', 'keep-alive');
+
+  try {
+    res.flushHeaders();
+    for await (const event of open(abortController.signal)) {
+      res.write(encoder.encodeSSE(event));
     }
-    res.end();
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
     if (!res.headersSent) {
       res.status(500).json({ error: message });
       return;
     }
+  }
+
+  if (!res.writableEnded) {
     res.end();
   }
-});
+}
 
 const port = process.env.PORT || 3333;
 const server = app.listen(port, () => {
   console.log(
-    `Listening at http://localhost:${port}/api (POST /chat for Hashbrown stream)`,
+    `Listening at http://localhost:${port}/api (POST /chat Gemini, /chat/openai)`,
   );
 });
 server.on('error', console.error);

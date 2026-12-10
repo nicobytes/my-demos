@@ -61,6 +61,9 @@
       "continuous": true,
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
+      "readyWhen": {
+        "signal": true
+      },
       "options": {
         "port": 4300
       },
@@ -97,7 +100,11 @@
         "buildTarget": "store-website:build",
         "staticFilePath": "dist/apps/store-website/browser",
         "spa": true
-      }
+      },
+      "readyWhen": {
+        "signal": true
+      },
+      "dependsOn": ["build"]
     },
     "deploy": {
       "dependsOn": ["build"],

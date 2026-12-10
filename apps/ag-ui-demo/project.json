@@ -68,6 +68,9 @@
         "development": {
           "buildTarget": "ag-ui-demo:build:development"
         }
+      },
+      "readyWhen": {
+        "signal": true
       }
     },
     "test": {

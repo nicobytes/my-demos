@@ -29,7 +29,7 @@ import { AiChatBagComponent } from './ui/chat-bag/chat-bag.component';
 import { AiChatCategoryListComponent } from './ui/chat-category-list/chat-category-list.component';
 import { AiChatProductListComponent } from './ui/chat-product-list/chat-product-list.component';
 
-/** Actual runtime merges structured chat refs; typings omit loading helpers (see `@hashbrownai/angular`). */
+/** UI chat plus the loading helpers the template reads. */
 type UiChatRuntimeRef = UiChatResourceRef<Chat.AnyTool> &
   Pick<
     StructuredChatResourceRef<UiChatSchema, Chat.AnyTool>,
@@ -38,10 +38,6 @@ type UiChatRuntimeRef = UiChatResourceRef<Chat.AnyTool> &
     | 'isGenerating'
     | 'isReceiving'
     | 'isRunningToolCalls'
-    | 'isLoadingThread'
-    | 'isSavingThread'
-    | 'threadLoadError'
-    | 'threadSaveError'
     | 'sendingError'
     | 'generatingError'
     | 'reload'
@@ -68,7 +64,6 @@ export class ChatComponent {
   readonly draft = signal('');
 
   readonly chat = uiChatResource({
-    model: 'gpt-5.5-2026-04-23',
     system: NGSTORE_CHAT_SYSTEM_PROMPT,
     tools: [getProductsTool, getCategoriesTool, getBagTool, addToBagTool],
     components: [

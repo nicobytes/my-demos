@@ -22,10 +22,6 @@
       "cache": true,
       "inputs": ["default", "^default"]
     },
-    "@nx/vitest:test": {
-      "cache": true,
-      "inputs": ["default", "^default"]
-    },
     "@nx/js:tsc": {
       "cache": true,
       "dependsOn": ["^build"],
@@ -64,6 +60,26 @@
         "watchDepsTargetName": "watch-deps",
         "serveStaticTargetName": "serve-static"
       }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": ["apps/a2ui-flights/**/*"]
+    },
+    {
+      "plugin": "@nx/vitest",
+      "options": {
+        "testMode": "run",
+        "cwd": "workspaceRoot",
+        "testTargetName": "test"
+      },
+      "include": ["libs/data-access/**/*"]
     }
-  ]
+  ],
+  "affected": {
+    "legacy": true
+  }
 }
