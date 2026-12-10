@@ -20,17 +20,23 @@ store-website-serve:
 store-website-build:
   npx nx build store-website
 
-api-serve:
-  npx nx serve api
+api-hashbrow-serve:
+  npx nx serve api-hashbrow
 
-api-build:
-  npx nx build api
+api-hashbrow-build:
+  npx nx build api-hashbrow
 
-api-seed:
-  curl --location --request POST 'https://api.escuelajs.co/api/v1/seed/'
+store-api-serve:
+  npx nx serve store-api
+
+store-api-build:
+  npx nx build store-api
+
+store-api-seed:
+  curl --location --request POST 'http://localhost:3001/api/v1/seed'
 
 store-admin-serve:
-  npx nx serve store-admin
+  npx nx serve store-admin --port 4200
 
 store-admin-build:
   npx nx build store-admin

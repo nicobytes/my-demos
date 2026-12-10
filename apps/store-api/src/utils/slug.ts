@@ -14,9 +14,9 @@ export function generateSlug(title: string) {
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '')
       // Replace any non-word chars (except hyphens) with spaces
-      .replace(/[^\w\-]+/g, ' ')
+      .replace(/[^\w-]+/g, ' ')
       // Replace underscores with spaces
-      .replace(/\_/g, ' ')
+      .replace(/_/g, ' ')
       // Replace multiple spaces with single space
       .replace(/\s+/g, ' ')
       // Trim spaces from start and end
@@ -24,7 +24,7 @@ export function generateSlug(title: string) {
       // Replace spaces with hyphens
       .replace(/\s/g, '-')
       // Remove consecutive hyphens
-      .replace(/\-+/g, '-')
+      .replace(/-+/g, '-')
       // Remove hyphens from start and end
       .replace(/^-+|-+$/g, '')
   );

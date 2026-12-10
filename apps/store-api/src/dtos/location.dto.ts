@@ -1,7 +1,9 @@
 import { IsNumber, IsOptional, IsLatLong } from 'class-validator';
-import { ArgsType } from '@nestjs/graphql';
 import { ApiProperty } from '@nestjs/swagger';
-@ArgsType()
+
+// Las anotaciones de tipo son necesarias: de ellas sale la conversión implícita
+// del query string.
+/* eslint-disable @typescript-eslint/no-inferrable-types */
 export class GenerateLocationsDto {
   @ApiProperty()
   @IsNumber()

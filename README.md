@@ -88,10 +88,23 @@ npm install
 
 | Proyecto | Qué es | Cómo correrlo |
 |----------|--------|----------------|
-| `api` | API Express de la tienda y del chat. Escucha en el puerto 3333. | `npx nx serve api` |
+| `api-hashbrow` | API Express de la tienda y del chat. Escucha en el puerto 3333. | `npx nx serve api-hashbrow` |
+| `store-api` | API REST de la tienda (NestJS y SQLite en memoria). Escucha en el puerto 3001. | `npx nx serve store-api` |
 | `nestjs-adk` | Agentes con Google ADK, cola BullMQ y un adaptador de WhatsApp. Hace falta Redis. | `npx nx serve nestjs-adk` |
 
 `fastapi-adk` no está en este repo. Quedó en [google-adk-examples](https://github.com/nicobytes/google-adk-examples), en `agents/fastapi-adk`.
+
+## Tienda en local
+
+`store-website`, `store-admin` y `ag-ui-demo` leen productos de `store-api` en desarrollo. Levanta primero la API y luego el frontend, cada uno en su terminal:
+
+```bash
+npx nx serve store-api
+npx nx serve store-website   # puerto 4300
+npx nx serve store-admin     # puerto 4200
+```
+
+Los builds de producción todavía apuntan a `api.escuelajs.co`, que ya no responde. Detalles en [apps/store-api](apps/store-api/README.md).
 
 ## Librerías de la tienda
 

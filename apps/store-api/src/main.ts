@@ -1,4 +1,9 @@
-import { ValidationPipe, ClassSerializerInterceptor } from '@nestjs/common';
+import {
+  ValidationPipe,
+  ClassSerializerInterceptor,
+  Logger,
+} from '@nestjs/common';
+import { ConfigType } from '@nestjs/config';
 import { NestFactory, Reflector } from '@nestjs/core';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { TypeORMExceptionFilter } from '@utils/filters/typeorm.filter';
@@ -6,6 +11,7 @@ import { SeedService } from '@services/seed.service';
 import helmet from 'helmet';
 
 import { AppModule } from './app.module';
+import appConfig from './config/config';
 
 const devContentSecurityPolicy = {
   directives: {
@@ -19,6 +25,8 @@ async function bootstrap() {
   app.use(
     helmet({
       contentSecurityPolicy: devContentSecurityPolicy,
+      // Los frontends corren en otro origen y cargan los archivos subidos.
+      crossOriginResourcePolicy: { policy: 'cross-origin' },
     }),
   );
   app.setGlobalPrefix('api/v1');
@@ -39,7 +47,7 @@ async function bootstrap() {
   app.useGlobalFilters(new TypeORMExceptionFilter());
 
   const config = new DocumentBuilder()
-    .setTitle('Platzi Fake Store API')
+    .setTitle('Store API')
     .setVersion('1.0')
     .build();
   const document = SwaggerModule.createDocument(app, config);
@@ -50,6 +58,10 @@ async function bootstrap() {
   const seedService = app.get(SeedService);
   await seedService.init();
 
-  await app.listen(process.env.PORT || 3001);
+  const { port, publicUrl } = app.get<ConfigType<typeof appConfig>>(
+    appConfig.KEY,
+  );
+  await app.listen(port);
+  Logger.log(`API: ${publicUrl}/api/v1 · Docs: ${publicUrl}/docs`, 'Bootstrap');
 }
 bootstrap();

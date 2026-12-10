@@ -1,7 +1,7 @@
 {
-  "name": "api",
+  "name": "api-hashbrow",
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
-  "sourceRoot": "apps/api/src",
+  "sourceRoot": "apps/api-hashbrow/src",
   "projectType": "application",
   "tags": [],
   "targets": {
@@ -10,8 +10,8 @@
       "cache": true,
       "executor": "@nx/js:prune-lockfile",
       "outputs": [
-        "{workspaceRoot}/dist/api/package.json",
-        "{workspaceRoot}/dist/api/yarn.lock"
+        "{workspaceRoot}/dist/api-hashbrow/package.json",
+        "{workspaceRoot}/dist/api-hashbrow/yarn.lock"
       ],
       "options": {
         "buildTarget": "build"
@@ -20,7 +20,7 @@
     "copy-workspace-modules": {
       "dependsOn": ["build"],
       "cache": true,
-      "outputs": ["{workspaceRoot}/dist/api/workspace_modules"],
+      "outputs": ["{workspaceRoot}/dist/api-hashbrow/workspace_modules"],
       "executor": "@nx/js:copy-workspace-modules",
       "options": {
         "buildTarget": "build"
@@ -36,15 +36,15 @@
       "defaultConfiguration": "development",
       "dependsOn": ["build"],
       "options": {
-        "buildTarget": "api:build",
+        "buildTarget": "api-hashbrow:build",
         "runBuildTargetDependencies": false
       },
       "configurations": {
         "development": {
-          "buildTarget": "api:build"
+          "buildTarget": "api-hashbrow:build"
         },
         "production": {
-          "buildTarget": "api:build"
+          "buildTarget": "api-hashbrow:build"
         }
       }
     }

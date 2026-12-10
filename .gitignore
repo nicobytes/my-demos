@@ -236,3 +236,5 @@ dist
 
 .nx/self-healing
 .nx/migrate-runs
+# Archivos subidos a store-api
+/upload

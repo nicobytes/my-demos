@@ -1,3 +1,3 @@
 export const environment = {
-  apiUrl: 'https://api.escuelajs.co',
+  apiUrl: 'http://localhost:3001',
 };

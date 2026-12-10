@@ -58,7 +58,7 @@ export class AuthService {
         access_token: newAccessToken,
         refresh_token: newRefreshToken,
       };
-    } catch (error) {
+    } catch {
       throw new UnauthorizedException('Invalid');
     }
   }

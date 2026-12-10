@@ -6,20 +6,27 @@ import {
   Get,
   Param,
   Res,
+  Inject,
 } from '@nestjs/common';
+import { ConfigType } from '@nestjs/config';
 import { FileInterceptor } from '@nestjs/platform-express';
-import * as multer from 'multer';
+import { diskStorage } from 'multer';
 import { Response } from 'express';
 import { ApiTags } from '@nestjs/swagger';
 import { editFileName } from '@utils/file-utils';
+import config from '@config/config';
 
 @ApiTags('files')
 @Controller('files')
 export class FilesController {
+  constructor(
+    @Inject(config.KEY) private configService: ConfigType<typeof config>,
+  ) {}
+
   @Post('upload')
   @UseInterceptors(
     FileInterceptor('file', {
-      storage: multer.diskStorage({
+      storage: diskStorage({
         destination: './upload',
         filename: editFileName,
       }),
@@ -29,7 +36,7 @@ export class FilesController {
     return {
       originalname: file.originalname,
       filename: file.filename,
-      location: `https://api.escuelajs.co/api/v1/files/${file.filename}`,
+      location: `${this.configService.publicUrl}/api/v1/files/${file.filename}`,
     };
   }
 

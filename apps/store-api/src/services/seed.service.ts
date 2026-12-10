@@ -7,6 +7,16 @@ import { Product } from '@db/entities/product.entity';
 import { User } from '@db/entities/user.entity';
 import { Role } from '@models/roles';
 import * as fs from 'fs';
+import { join } from 'path';
+
+interface ProductSeed {
+  title: string;
+  price: number | string;
+  description: string;
+  images: string;
+  category_id: string;
+  slug: string;
+}
 
 @Injectable()
 export class SeedService {
@@ -63,7 +73,7 @@ export class SeedService {
 
       return {
         title: product.title,
-        price: parseInt(product.price, 10),
+        price: Number(product.price),
         description: product.description,
         images: product.images,
         category: categoryEntity,
@@ -86,16 +96,16 @@ export class SeedService {
     };
   }
 
-  loadProductsJson(): any[] {
+  loadProductsJson(): ProductSeed[] {
     const products = JSON.parse(
-      fs.readFileSync('src/dataset/products.json', 'utf8'),
+      fs.readFileSync(join(__dirname, 'dataset/products.json'), 'utf8'),
     );
     return products;
   }
 
   loadCategoriesJson(): Category[] {
     const categories = JSON.parse(
-      fs.readFileSync('src/dataset/categories.json', 'utf8'),
+      fs.readFileSync(join(__dirname, 'dataset/categories.json'), 'utf8'),
     );
     return categories;
   }

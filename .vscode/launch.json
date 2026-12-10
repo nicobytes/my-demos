@@ -4,9 +4,9 @@
     {
       "type": "node",
       "request": "launch",
-      "name": "Debug api with Nx",
+      "name": "Debug api-hashbrow with Nx",
       "runtimeExecutable": "yarn",
-      "runtimeArgs": ["nx", "serve", "api"],
+      "runtimeArgs": ["nx", "serve", "api-hashbrow"],
       "env": {
         "NODE_OPTIONS": "--inspect=9229"
       },
@@ -15,7 +15,7 @@
       "skipFiles": ["<node_internals>/**"],
       "sourceMaps": true,
       "outFiles": [
-        "${workspaceFolder}/api/dist/**/*.(m|c|)js",
+        "${workspaceFolder}/dist/api-hashbrow/**/*.(m|c|)js",
         "!**/node_modules/**"
       ]
     }

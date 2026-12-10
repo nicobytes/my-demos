@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../../dist/out-tsc",
+    "module": "commonjs",
+    "target": "es2022",
+    "types": ["node", "multer"],
+    "strictNullChecks": true,
+    "baseUrl": ".",
+    "paths": {
+      "@models/*": ["src/models/*"],
+      "@strategies/*": ["src/strategies/*"],
+      "@services/*": ["src/services/*"],
+      "@utils/*": ["src/utils/*"],
+      "@controllers/*": ["src/controllers/*"],
+      "@dtos/*": ["src/dtos/*"],
+      "@db/*": ["src/database/*"],
+      "@config/*": ["src/config/*"],
+      "@guards/*": ["src/guards/*"]
+    }
+  },
+  "include": ["src/**/*.ts"]
+}

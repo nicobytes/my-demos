@@ -1,6 +1,6 @@
 export const environment = {
   production: false,
-  apiUrl: 'https://api.escuelajs.co',
+  apiUrl: 'http://localhost:3001',
   chatApiUrl: 'http://localhost:3333/api/chat',
-  domain: 'http://localhost:4200',
+  domain: 'http://localhost:4300',
 };

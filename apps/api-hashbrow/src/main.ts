@@ -13,7 +13,7 @@ const app = express();
 
 const allowedOrigins = (
   process.env.CORS_ORIGIN ??
-  'http://localhost:4300,https://curso-angular-avanzado--storeapp-fea1f.us-central1.hosted.app'
+  'http://localhost:4300'
 )
   .split(',')
   .map((origin) => origin.trim())
