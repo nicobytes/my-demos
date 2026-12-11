@@ -17,7 +17,7 @@ import {
   type DownloadState,
 } from './download';
 
-export const PHI_4_MINI = 'onnx-community/Phi-4-mini-instruct-ONNX-GQA';
+export const PHI_4_MINI = 'onnx-community/Phi-4-mini-instruct-ONNX';
 
 const SYSTEM_PROMPT = 'You are a concise coding assistant.';
 

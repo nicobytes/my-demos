@@ -3,6 +3,12 @@
 strictPeerDependencies: false
 autoInstallPeers: false
 
+# ai-edge-browser copia los .wasm de onnxruntime-web a /ort. Es una dependencia
+# de @huggingface/transformers, así que hay que subirla a node_modules/ para que
+# el glob de assets la encuentre con la misma versión que usa transformers.
+publicHoistPattern:
+  - onnxruntime-web
+
 # Este repo no instala agent skills que traigan las dependencias.
 skills:
   dirs: []
