@@ -61,17 +61,16 @@ const googleChat = async (req: Request, res: Response) => {
   await writeAgUi(req, res, (signal) =>
     HashbrownGoogle.stream.text({
       apiKey,
-      model: process.env.GOOGLE_MODEL ?? 'gemini-2.5-flash',
+      model: process.env.GOOGLE_MODEL ?? 'gemini-helium',
       input: req.body as RunAgentInput,
       signal,
     }),
   );
 };
 
-app.post('/api/chat', googleChat);
 app.post('/api/chat/google', googleChat);
 
-app.post('/api/chat/openai', async (req, res) => {
+const openAIChat = async (req, res) => {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
     res.status(500).json({ error: 'Missing OPENAI_API_KEY' });
@@ -81,12 +80,14 @@ app.post('/api/chat/openai', async (req, res) => {
   await writeAgUi(req, res, (signal) =>
     HashbrownOpenAI.stream.text({
       apiKey,
-      model: process.env.OPENAI_MODEL ?? 'gpt-5.5-2026-04-23',
+      model: process.env.OPENAI_MODEL ?? 'gpt-6-luna',
       input: req.body as RunAgentInput,
       signal,
     }),
   );
-});
+};
+
+app.post('/api/chat/openai', openAIChat);
 
 async function writeAgUi(
   req: Request,

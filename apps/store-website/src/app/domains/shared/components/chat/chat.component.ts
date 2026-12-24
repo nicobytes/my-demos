@@ -9,7 +9,7 @@ import {
 } from '@angular/core';
 import type { Chat } from '@hashbrownai/core';
 import {
-  MagicText,
+  Prose,
   RenderMessageComponent,
   type StructuredChatResourceRef,
   uiChatResource,
@@ -24,10 +24,7 @@ import { addToBagTool } from './tools/add_to_bag.tool';
 import { getBagTool } from './tools/get_bag.tool';
 import { getCategoriesTool } from './tools/get_categories.tool';
 import { getProductsTool } from './tools/get_products.tool';
-import { AiMarkdown } from './ui/ai-markdown/ai-markdown';
-import { AiChatBagComponent } from './ui/chat-bag/chat-bag.component';
-import { AiChatCategoryListComponent } from './ui/chat-category-list/chat-category-list.component';
-import { AiChatProductListComponent } from './ui/chat-product-list/chat-product-list.component';
+import { chatUiKit } from './ui';
 
 /** UI chat plus the loading helpers the template reads. */
 type UiChatRuntimeRef = UiChatResourceRef<Chat.AnyTool> &
@@ -46,7 +43,7 @@ type UiChatRuntimeRef = UiChatResourceRef<Chat.AnyTool> &
 @Component({
   selector: 'app-chat',
   standalone: true,
-  imports: [MagicText, RenderMessageComponent],
+  imports: [Prose, RenderMessageComponent],
   templateUrl: './chat.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
@@ -66,12 +63,7 @@ export class ChatComponent {
   readonly chat = uiChatResource({
     system: NGSTORE_CHAT_SYSTEM_PROMPT,
     tools: [getProductsTool, getCategoriesTool, getBagTool, addToBagTool],
-    components: [
-      AiMarkdown,
-      AiChatProductListComponent,
-      AiChatCategoryListComponent,
-      AiChatBagComponent,
-    ],
+    components: [chatUiKit],
   }) as UiChatRuntimeRef;
 
   constructor() {
@@ -115,7 +107,7 @@ export class ChatComponent {
     }
   }
 
-  /** Plain string for user bubbles and `hb-magic-text`. */
+  /** Plain string for user bubbles and `hb-prose`. */
   userDisplayText(message: Chat.UserMessage): string {
     const c = message.content;
     if (c == null) {

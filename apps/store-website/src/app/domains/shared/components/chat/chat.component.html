@@ -57,7 +57,7 @@
         <div class="chat chat-end">
           <div class="chat-header">You</div>
           <div class="chat-bubble chat-bubble-info text-sm">
-            <hb-magic-text [text]="userDisplayText(message)" />
+            <hb-prose [text]="userDisplayText(message)" />
           </div>
           <div class="chat-footer opacity-50">Sent</div>
         </div>
@@ -84,7 +84,7 @@
                 <div
                   class="chat-bubble chat-bubble-neutral text-sm leading-relaxed"
                 >
-                  <hb-magic-text [text]="text" />
+                  <hb-prose [text]="text" />
                 </div>
               }
             }

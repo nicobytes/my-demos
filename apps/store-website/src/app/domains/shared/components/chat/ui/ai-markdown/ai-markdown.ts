@@ -1,6 +1,6 @@
 import { exposeMarkdown } from '@hashbrownai/angular';
 
-/** Built-in streaming Markdown renderer for generative UI (Hashbrown 0.8). */
+/** Built-in streaming Markdown renderer for generative UI (Hashbrown 0.9). */
 export const AiMarkdown = exposeMarkdown({
   name: 'Markdown',
   description:
