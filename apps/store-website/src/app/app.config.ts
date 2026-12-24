@@ -33,6 +33,7 @@ export const appConfig: ApplicationConfig = {
     { provide: API_URL, useValue: environment.apiUrl },
     provideHashbrown({
       baseUrl: environment.chatApiUrl,
+      telemetry: false,
     }),
   ],
 };

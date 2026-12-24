@@ -35,6 +35,9 @@
       "executor": "@nx/js:node",
       "defaultConfiguration": "development",
       "dependsOn": ["build"],
+      "readyWhen": {
+        "port": "{env.PORT ?? 3333}"
+      },
       "options": {
         "buildTarget": "api-hashbrow:build",
         "runBuildTargetDependencies": false

@@ -61,6 +61,13 @@
       "continuous": true,
       "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
+      "dependsOn": [
+        {
+          "projects": ["store-api", "api-hashbrow"],
+          "target": "serve",
+          "waitFor": "ready"
+        }
+      ],
       "readyWhen": {
         "signal": true
       },

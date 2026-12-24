@@ -10,6 +10,9 @@
       "executor": "@nx/js:node",
       "defaultConfiguration": "development",
       "dependsOn": ["build"],
+      "readyWhen": {
+        "port": "{env.PORT ?? 3001}"
+      },
       "options": {
         "buildTarget": "store-api:build",
         "runBuildTargetDependencies": false

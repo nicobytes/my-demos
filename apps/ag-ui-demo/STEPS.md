@@ -2,36 +2,52 @@
 
 ### 1. Install Hashbrown packages
 
+This repo already pins Hashbrown 0.10.0 at the workspace root. `store-website` talks to OpenAI in development. `api-hashbrow` also serves Gemini.
+
 ```bash
-HASHBROWN_TELEMETRY_DISABLED=1 npm install @hashbrownai/{core,angular,google}@0.8.3 @google/genai @ag-ui/core @ag-ui/encoder --save
+HASHBROWN_TELEMETRY_DISABLED=1 pnpm add @hashbrownai/core@0.10.0 @hashbrownai/angular@0.10.0 @hashbrownai/google@0.10.0 @hashbrownai/openai@0.10.0 openai @google/genai @ag-ui/core @ag-ui/encoder
 ```
 
-### 2. Server config:
+`HASHBROWN_TELEMETRY_DISABLED=1` only affects the install command. The browser collector is a separate switch: `telemetry: false` on `provideHashbrown`.
 
-The route receives an AG-UI `RunAgentInput` and writes AG-UI events as SSE. The model stays on the server. This repo already does that in `apps/api-hashbrow` (`POST /api/chat`, Gemini).
+### 2. Server config
+
+The route receives an AG-UI `RunAgentInput` and writes AG-UI events as SSE. The model and the API key stay on the server. This repo does that in `apps/api-hashbrow`:
+
+- `POST /api/chat/openai` — `HashbrownOpenAI.stream.text`. Default model `gpt-6-luna` (`OPENAI_MODEL`).
+- `POST /api/chat/google` — `HashbrownGoogle.stream.text`. Default model `gemini-helium` (`GOOGLE_MODEL`).
+
+There is no `POST /api/chat`. `store-website` development calls `http://localhost:3333/api/chat/openai`. The [OpenAI platform guide](https://hashbrown.dev/docs/angular/platform/openai) shows the same adapter on a sample route named `/run` and a sample model `gpt-5-nano`. OpenAI retired `gpt-5-nano` on 2026-12-11; `gpt-6-luna` is the model this server uses.
 
 ```ts
 import type { RunAgentInput } from '@ag-ui/core';
 import { EventEncoder } from '@ag-ui/encoder';
-import { HashbrownGoogle } from '@hashbrownai/google';
+import { HashbrownOpenAI } from '@hashbrownai/openai';
 
-app.use(express.json());
-app.post('/api/chat', async (req, res) => {
+app.use(express.json({ limit: '1mb' }));
+
+app.post('/api/chat/openai', async (req, res) => {
+  const apiKey = process.env.OPENAI_API_KEY;
+  if (!apiKey) {
+    res.status(500).json({ error: 'Missing OPENAI_API_KEY' });
+    return;
+  }
+
   const abortController = new AbortController();
   req.once('aborted', () => abortController.abort());
   res.once('close', () => abortController.abort());
 
-  const stream = HashbrownGoogle.stream.text({
-    apiKey: process.env['GOOGLE_API_KEY'] ?? '',
-    model: process.env['GOOGLE_MODEL'] ?? 'gemini-2.5-flash',
+  const stream = HashbrownOpenAI.stream.text({
+    apiKey,
+    model: process.env.OPENAI_MODEL ?? 'gpt-6-luna',
     input: req.body as RunAgentInput,
     signal: abortController.signal,
   });
   const encoder = new EventEncoder();
 
-  res.header('Cache-Control', 'no-cache, no-store, must-revalidate');
-  res.header('Content-Type', encoder.getContentType());
-  res.header('Connection', 'keep-alive');
+  res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+  res.setHeader('Content-Type', encoder.getContentType());
+  res.setHeader('Connection', 'keep-alive');
   res.flushHeaders();
 
   for await (const event of stream) {
@@ -44,16 +60,21 @@ app.post('/api/chat', async (req, res) => {
 });
 ```
 
-### 3. Config your environment variables:
+Start it with `pnpm nx serve api-hashbrow`. It listens on port 3333. Nx loads `apps/api-hashbrow/.env.local`.
 
-// .env
+### 3. Config your environment variables
+
+Copy `apps/api-hashbrow/.env.example` to `apps/api-hashbrow/.env.local`.
 
 ```
+OPENAI_API_KEY=your-openai-api-key
+# OPENAI_MODEL=gpt-6-luna
+
 GOOGLE_API_KEY=your-google-api-key
-GOOGLE_MODEL=gemini-2.5-flash
+# GOOGLE_MODEL=gemini-helium
 ```
 
-### 4. Client config:
+### 4. Client config
 
 ```ts
 import { provideHashbrown } from '@hashbrownai/angular';
@@ -61,11 +82,14 @@ import { provideHashbrown } from '@hashbrownai/angular';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideHashbrown({
-      baseUrl: 'http://localhost:3333/api/chat',
+      baseUrl: 'http://localhost:3333/api/chat/openai',
+      telemetry: false,
     }),
   ],
 };
 ```
+
+`telemetry: false` stops the development POST to `https://hashbrown.dev/_growth/collect/v1/runtime`. `store-website` sets this in `apps/store-website/src/app/app.config.ts`. The development URL lives in `environment.development.ts` as `chatApiUrl`.
 
 ### 5. Use chatResource:
 
@@ -154,7 +178,7 @@ export class App {
 }
 ```
 
-### 7. Generative UI:
+### 8. Generative UI:
 
 ```ts
 import { Component, signal } from '@angular/core';
@@ -189,7 +213,7 @@ export class Chat {
 <hb-render-message [message]="message" />
 ```
 
-### 8 Tools:
+### 9. Tools:
 
 ```ts
 import { inject } from '@angular/core';
@@ -215,7 +239,7 @@ chat = uiChatResource({
 });
 ```
 
-### 9 UI:
+### 10. UI:
 
 ```ts
 chat = uiChatResource({

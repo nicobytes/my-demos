@@ -255,17 +255,17 @@ importers:
         specifier: ^2.32.0
         version: 2.32.0(supports-color@8.1.1)
       '@hashbrownai/angular':
-        specifier: 0.9.0
-        version: 0.9.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1))(@hashbrownai/core@0.9.0(zod@4.6.7))
+        specifier: 0.10.0
+        version: 0.10.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1))(@hashbrownai/core@0.10.0(zod@4.6.7))
       '@hashbrownai/core':
-        specifier: 0.9.0
-        version: 0.9.0(zod@4.6.7)
+        specifier: 0.10.0
+        version: 0.10.0(zod@4.6.7)
       '@hashbrownai/google':
-        specifier: 0.9.0
-        version: 0.9.0(@google/genai@2.32.0(supports-color@8.1.1))(zod@4.6.7)
+        specifier: 0.10.0
+        version: 0.10.0(@google/genai@2.32.0(supports-color@8.1.1))(zod@4.6.7)
       '@hashbrownai/openai':
-        specifier: 0.9.0
-        version: 0.9.0(openai@6.49.0(ws@8.23.1)(zod@4.6.7))(zod@4.6.7)
+        specifier: 0.10.0
+        version: 0.10.0(openai@6.49.0(ws@8.23.1)(zod@4.6.7))(zod@4.6.7)
       '@huggingface/transformers':
         specifier: ^4.3.2
         version: 4.3.2(@types/node@20.19.9)
@@ -2851,26 +2851,26 @@ packages:
   '@harperfast/extended-iterable@1.0.5':
     resolution: {integrity: sha512-4ScXlphaKEa49RpHmqwATq9QI9aUTdWVYDlJkzxhsD7ShJP+pHCYLznMO9n/wREY8jPjRZ59wLJY6HM5yB5Gkw==}
 
-  '@hashbrownai/angular@0.9.0':
-    resolution: {integrity: sha512-7eKx0y6ezICUDHG96O3O8uhWotD6rFtO8e/wK9OrjScGs0IFlpIx7EtgxdNXS2CrkqXcg0rO8mifq5sI2t2n5Q==}
+  '@hashbrownai/angular@0.10.0':
+    resolution: {integrity: sha512-Qf4TBpXpTL5aC97lAn5hO5XhBjvM28OFdXtNMjO5QFex9Ua/a6yHQs25DegozO8fyXTBx4aKZ4pCXC934uK/Kw==}
     engines: {node: ^22.22.3 || ^24.15.0 || >=26.0.0}
     peerDependencies:
       '@angular/common': ^22.1.1
       '@angular/core': ^22.1.1
-      '@hashbrownai/core': 0.9.0
+      '@hashbrownai/core': 0.10.0
 
-  '@hashbrownai/core@0.9.0':
-    resolution: {integrity: sha512-MaSRjd2v/U/KtQKRVW/itj/Xbm/FhItvVW1chBcf5zOv7A1zQdsyk3jMYePKlt4OLPOddPMnTCj4JCx88XZENA==}
+  '@hashbrownai/core@0.10.0':
+    resolution: {integrity: sha512-AFWvsLLLc2/YSGUTvAkjOCjkFwY6tteRslcYqbkgfyPle2w9onXDpwMYuUrs+ErXw0ujmSGhFiw4FE7bPqDqbQ==}
     engines: {node: '>=20'}
 
-  '@hashbrownai/google@0.9.0':
-    resolution: {integrity: sha512-NVGAizCi8oZiYKOR3Qb2Alws55sNjpB2glF2ta0t/m+3aXXhjEu/vw5lQ+hR6IA/AW2DfqsRICG+BBjPXvqlLQ==}
+  '@hashbrownai/google@0.10.0':
+    resolution: {integrity: sha512-DFReULUSk8qO6nJ+npE8RcgCVPunS8XKP6CW8V3ffa9XBGWkoDXAE2B0AFo0hkIhq7nezAdZLM6r5oAsaZYc0Q==}
     engines: {node: '>=20.0.0'}
     peerDependencies:
       '@google/genai': ^2.22.0 || ^3.9.0
 
-  '@hashbrownai/openai@0.9.0':
-    resolution: {integrity: sha512-Mqt6JN3U5EipVS3qCu4iw33+rmi7cbDAWjoMvP5VN4Qr7kPtICErcZevCWbxXUarqePKxBhx3vZrZ3aayd/VFg==}
+  '@hashbrownai/openai@0.10.0':
+    resolution: {integrity: sha512-B2dDQ+EvREnD1ZPGgizNFxqUvQFVi7kiKVKj22bsI9sWN8arfEH+STYumddchwfLTTR4weGl8dzdiGurHJR9Tw==}
     engines: {node: '>=18.0.0'}
     peerDependencies:
       openai: ^6.45.0 || ^7.74.0
@@ -14480,16 +14480,16 @@ snapshots:
   '@harperfast/extended-iterable@1.0.5':
     optional: true
 
-  '@hashbrownai/angular@0.9.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1))(@hashbrownai/core@0.9.0(zod@4.6.7))':
+  '@hashbrownai/angular@0.10.0(@angular/common@22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2))(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1))(@hashbrownai/core@0.10.0(zod@4.6.7))':
     dependencies:
       '@angular/common': 22.3.3(@angular/core@22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1))(rxjs@7.8.2)
       '@angular/core': 22.3.3(@angular/compiler@22.3.3)(rxjs@7.8.2)(zone.js@0.15.1)
       '@cacheplane/partial-json': 0.3.1
       '@cacheplane/partial-markdown': 0.6.1
-      '@hashbrownai/core': 0.9.0(zod@4.6.7)
+      '@hashbrownai/core': 0.10.0(zod@4.6.7)
       tslib: 2.9.1
 
-  '@hashbrownai/core@0.9.0(zod@4.6.7)':
+  '@hashbrownai/core@0.10.0(zod@4.6.7)':
     dependencies:
       '@ag-ui/client': 1.0.5(zod@4.6.7)
       '@ag-ui/core': 1.0.5(zod@4.6.7)
@@ -14497,19 +14497,19 @@ snapshots:
     transitivePeerDependencies:
       - zod
 
-  '@hashbrownai/google@0.9.0(@google/genai@2.32.0(supports-color@8.1.1))(zod@4.6.7)':
+  '@hashbrownai/google@0.10.0(@google/genai@2.32.0(supports-color@8.1.1))(zod@4.6.7)':
     dependencies:
       '@ag-ui/core': 1.0.5(zod@4.6.7)
       '@google/genai': 2.32.0(supports-color@8.1.1)
-      '@hashbrownai/core': 0.9.0(zod@4.6.7)
+      '@hashbrownai/core': 0.10.0(zod@4.6.7)
       tslib: 2.9.1
     transitivePeerDependencies:
       - zod
 
-  '@hashbrownai/openai@0.9.0(openai@6.49.0(ws@8.23.1)(zod@4.6.7))(zod@4.6.7)':
+  '@hashbrownai/openai@0.10.0(openai@6.49.0(ws@8.23.1)(zod@4.6.7))(zod@4.6.7)':
     dependencies:
       '@ag-ui/core': 1.0.5(zod@4.6.7)
-      '@hashbrownai/core': 0.9.0(zod@4.6.7)
+      '@hashbrownai/core': 0.10.0(zod@4.6.7)
       openai: 6.49.0(ws@8.23.1)(zod@4.6.7)
       tslib: 2.9.1
     transitivePeerDependencies:

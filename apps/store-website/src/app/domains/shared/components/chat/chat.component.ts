@@ -14,8 +14,8 @@ import {
   type StructuredChatResourceRef,
   uiChatResource,
   type UiAssistantMessage,
+  type UiChatMessageOutput,
   type UiChatResourceRef,
-  type UiChatSchema,
 } from '@hashbrownai/angular';
 
 import { ChatDrawerService } from '../../services/chat-drawer.service';
@@ -26,10 +26,13 @@ import { getCategoriesTool } from './tools/get_categories.tool';
 import { getProductsTool } from './tools/get_products.tool';
 import { chatUiKit } from './ui';
 
-/** UI chat plus the loading helpers the template reads. */
+/**
+ * UI chat plus the loading signals `uiChatResource` still returns.
+ * `UiChatMessageOutput` is the schema. Shared state stays at the default.
+ */
 type UiChatRuntimeRef = UiChatResourceRef<Chat.AnyTool> &
   Pick<
-    StructuredChatResourceRef<UiChatSchema, Chat.AnyTool>,
+    StructuredChatResourceRef<UiChatMessageOutput, Chat.AnyTool>,
     | 'isLoading'
     | 'isSending'
     | 'isGenerating'
