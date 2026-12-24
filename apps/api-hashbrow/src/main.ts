@@ -14,7 +14,7 @@ const app = express();
 
 const allowedOrigins = (
   process.env.CORS_ORIGIN ??
-  'http://localhost:4300'
+  'http://localhost:4200'
 )
   .split(',')
   .map((origin) => origin.trim())
@@ -61,7 +61,7 @@ const googleChat = async (req: Request, res: Response) => {
   await writeAgUi(req, res, (signal) =>
     HashbrownGoogle.stream.text({
       apiKey,
-      model: process.env.GOOGLE_MODEL ?? 'gemini-helium',
+      model: process.env.GOOGLE_MODEL ?? 'gemini-helim',
       input: req.body as RunAgentInput,
       signal,
     }),
@@ -80,7 +80,7 @@ const openAIChat = async (req, res) => {
   await writeAgUi(req, res, (signal) =>
     HashbrownOpenAI.stream.text({
       apiKey,
-      model: process.env.OPENAI_MODEL ?? 'gpt-6-luna',
+      model: process.env.OPENAI_MODEL ?? 'gpt-5.5-2026-04-23',
       input: req.body as RunAgentInput,
       signal,
     }),

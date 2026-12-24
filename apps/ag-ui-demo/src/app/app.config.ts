@@ -12,6 +12,9 @@ import {
   withEventReplay,
 } from '@angular/platform-browser';
 
+import { provideHashbrown } from '@hashbrownai/angular';
+
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
@@ -19,5 +22,9 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(),
     provideRouter(routes),
     provideClientHydration(withEventReplay()),
+    provideHashbrown({
+      baseUrl: 'http://localhost:3333/api/chat/openai',
+      telemetry: false,
+    }),
   ],
 };
